@@ -33,8 +33,11 @@ Never delete history. Old fiscal years stay in each org's `filings` array. An or
 | `python3 tools/charities.py derive` | Recompute every derived metric in section 5 from the raw filing fields, in place. Derived numbers are never typed by hand. |
 | `python3 tools/charities.py check` | Run the section 8 self-check: schema, enum values, dates, every `source_id` resolves, every non-null raw number has a source, derived values match `derive`, nothing deleted versus the last commit (`--against REF`, default `HEAD`), `run_count` went up, and the once-a-month rule. Exits non-zero on failure. |
 | `python3 tools/charities.py stats` | Print counts by cause area, impact tier, and flag. |
+| `python3 tools/charities.py status` | Say whether a run is allowed this calendar month (exit 3 if not, with the next allowed date). |
+| `python3 tools/charities.py start-run -o ledger.json` | Enforce the once-a-month rule, set `meta.last_run` to today, bump `run_count`, and write a scratch ledger to edit. |
+| `python3 tools/charities.py import research/*.json --ledger ledger.json` | Merge research files written in the `tools/research-brief.md` schema: new orgs, new fiscal years, new dated outputs, news items as context lines. Never overwrites an existing filing; prints conflicts (often amended returns) and items that need a human decision (impact tier, flag vs context). |
 
-A typical run: `extract` to a scratch file, edit the raw JSON, `derive`, `embed`, edit the renderer only if the layout needs to change, then `check` until it prints `OK`. Keep `ledger.json` out of the repo (`.gitignore`).
+A typical run: `start-run -o ledger.json`; send research agents `tools/research-brief.md` with their org lists and have each write a JSON file outside the repo; `import` those into `ledger.json`; review the import report and hand-edit what needs judgment (impact tiers, controversy flags, context lines, the changelog entry); `embed ledger.json`; `derive`; edit the renderer only if the layout needs to change; then `check` until it prints `OK`. Keep `ledger.json` and research files out of the repo (`.gitignore`).
 
 ---
 

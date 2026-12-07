@@ -16,6 +16,10 @@ live: [meltingscales.github.io/charity-deep-dive-chicago/charities.html](https:/
 
 source: [./charities.html](./charities.html)
 
+### tools
+
+`tools/charities.py` (python 3, stdlib only) handles the ledger embedded in `charities.html`: `status`, `start-run`, `import`, `extract`, `embed`, `derive`, `check`, `stats`. `tools/research-brief.md` is the brief for research agents. `python3 tools/charities.py check` must print `OK` before committing.
+
 ## scheduled task
 
 runs monthly. only for me :) no snooping
