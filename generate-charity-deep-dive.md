@@ -81,7 +81,8 @@ You may add Chicago orgs that fit the scope, especially small and under-funded o
 
 ## 3. Research procedure
 
-- **Financials:** ProPublica Nonprofit Explorer API, `https://projects.propublica.org/nonprofits/api/v2/organizations/{EIN}.json`, for revenue, expenses, assets, liabilities and filing links. If shell network access is blocked, fetch it with the web-fetch tool instead.
+- **Financials:** ProPublica Nonprofit Explorer API, `https://projects.propublica.org/nonprofits/api/v2/organizations/{EIN}.json`, for revenue, expenses, assets, liabilities and filing links.
+- **Tax-exempt status:** the same API response's `organization.subsection_code` gives the IRS 501(c) subsection (`3` means 501(c)(3), so gifts are generally tax-deductible). Confirm against the IRS Tax Exempt Organization Search (`https://apps.irs.gov/app/eos/`) when ProPublica is missing it, and recheck once a year in case status was revoked. Orgs without a US EIN (some benchmarks) store `null` and note any US fiscal sponsor in `description`. If shell network access is blocked, fetch it with the web-fetch tool instead.
 - **Detail lines:** the IRS 990 XML or the ProPublica full-filing view for:
   - Part VIII: contributions (line 1h), government grants (1e), program service revenue (2g)
   - Part IX line 25: total (col A), program (B), management and general (C), fundraising (D)
@@ -117,6 +118,7 @@ One JSON object embedded in the HTML. Keep it valid JSON and keep keys stable ac
       "kind": "chicago | benchmark",
       "status": "active | inactive",
       "status_reason": null,
+      "irs_subsection": "501(c)(3) | 501(c)(4) | … | null",
       "cause_areas": ["mental-health"],
       "areas_served": ["South Side"],
       "website": "https://…",
@@ -275,7 +277,7 @@ The page's method section explains that a Tier B figure from a Chicago org and a
 ### Layout (top to bottom)
 1. **Header.** Title "Chicago Charity Deep Dive: mental health, homelessness, substance use", last updated date, and a two-sentence summary of what changed this run.
 2. **How to read this.** A short, collapsible explainer of the tiers, why overhead ratios mislead, and what "marginal gift share" means.
-3. **Controls.** Filters: cause area, area served, Chicago vs benchmark, impact tier, "has flags", budget range. Search by name. A column-group toggle: *Financial health*, *Efficiency & pay*, *Impact*, *Evaluators*, *Flags*.
+3. **Controls.** Filters: cause area, area served, Chicago vs benchmark, 501(c)(3) only (from `irs_subsection`; rows with `null` status are excluded when it is on), impact tier, "has flags", budget range. Search by name. A column-group toggle: *Financial health*, *Efficiency & pay*, *Impact*, *Evaluators*, *Flags*.
 4. **The table.** One row per org; sticky first column (name). Click a header to sort (respecting the tier rule). Click a row to expand: description, multi-year mini chart of revenue vs expenses (inline SVG), outputs list, all flags with sources, donate link, and whether it accepts stock (if known).
 5. **Benchmarks band.** Benchmark rows render in a visually distinct band labeled "Global benchmarks for scale (not Chicago)".
 6. **Flags summary.** A compact list of all active flags across orgs, newest first. Don't bury bad news.
