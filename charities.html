@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chicago Charity Deep Dive</title>
-<meta name="description" content="Chicago mental health, homelessness and substance-use charities compared on reserves, executive pay, efficiency and tiered impact per dollar, with global benchmarks.">
+<meta name="description" content="Chicago mental health, homelessness, substance-use and sexual-exploitation charities compared on reserves, executive pay, efficiency and tiered impact per dollar, with global benchmarks.">
 <style>
 :root {
   --bg: #fbfaf7; --panel: #ffffff; --fg: #1d1d1b; --muted: #6b6a66; --line: #e3e1db;
@@ -119,7 +119,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
 <body>
 <main>
   <header>
-    <h1>Chicago Charity Deep Dive: mental health, homelessness, substance use</h1>
+    <h1>Chicago Charity Deep Dive: mental health, homelessness, substance use, sexual exploitation</h1>
     <div class="meta-line ui" id="metaLine"></div>
     <p class="summary" id="runSummary"></p>
   </header>
@@ -143,7 +143,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
       <label>Search<input type="search" id="fSearch" placeholder="Charity name"></label>
       <label>Cause area<select id="fCause"><option value="">All</option></select></label>
       <label>Area served<select id="fArea"><option value="">All</option></select></label>
-      <label>Group<select id="fKind"><option value="">Chicago + benchmarks</option><option value="chicago">Chicago only</option><option value="benchmark">Benchmarks only</option></select></label>
+      <label>Group<select id="fKind"><option value="">All groups</option><option value="chicago">Chicago only</option><option value="national">National comparisons only</option><option value="benchmark">Benchmarks only</option></select></label>
       <label>Impact tier<select id="fTier"><option value="">All</option><option value="A">A: evaluator estimate</option><option value="B">B: cost per output</option><option value="C">C: insufficient data</option></select></label>
       <label>Budget<select id="fBudget"><option value="">Any</option><option value="0-1000000">Under $1M</option><option value="1000000-10000000">$1M to $10M</option><option value="10000000-50000000">$10M to $50M</option><option value="50000000-1e15">Over $50M</option></select></label>
       <label class="check"><input type="checkbox" id="fC3"> 501(c)(3) only</label>
@@ -177,7 +177,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
   "version": 1,
   "created": "2026-12-06",
   "last_run": "2026-12-07",
-  "run_count": 2,
+  "run_count": 3,
   "marginal_gift": 1000
  },
  "orgs": [
@@ -4633,6 +4633,1295 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    },
    "benchmark_note": "Different outcome measure (lives saved), shown only to illustrate scale.",
    "benchmark_label": "Malaria prevention"
+  },
+  {
+   "id": "children-of-the-night",
+   "name": "Children of the Night",
+   "legal_name": "Children Of The Night",
+   "ein": "95-3130408",
+   "kind": "national",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-children-of-the-night-exempt"
+   ],
+   "cause_areas": [
+    "sexual-exploitation",
+    "homelessness"
+   ],
+   "areas_served": [
+    "National (Los Angeles)"
+   ],
+   "website": "https://www.childrenofthenight.org",
+   "donate_url": "https://www.childrenofthenight.org/giving",
+   "accepts_stock": null,
+   "description": "Los Angeles-based program that rescues children and teens from prostitution and sex trafficking nationwide, with a 24-hour hotline, case management and education services.",
+   "filings": [
+    {
+     "fiscal_year": 2024,
+     "tax_period": "202412",
+     "form": "990",
+     "revenue": 2843534,
+     "expenses": 2178018,
+     "net_assets": 5290812,
+     "total_assets": 6285246,
+     "total_liabilities": 994434,
+     "contributions": 2711014,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1103636,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-children-of-the-night-fy2024"
+     ]
+    },
+    {
+     "fiscal_year": 2023,
+     "tax_period": "202312",
+     "form": "990",
+     "revenue": 2598142,
+     "expenses": 2131077,
+     "net_assets": 4625297,
+     "total_assets": 5713335,
+     "total_liabilities": 1088038,
+     "contributions": 2301508,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1144595,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-children-of-the-night-fy2023"
+     ]
+    },
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202212",
+     "form": "990",
+     "revenue": 2950603,
+     "expenses": 2520836,
+     "net_assets": 4208223,
+     "total_assets": 5298543,
+     "total_liabilities": 1090320,
+     "contributions": 2920919,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1367400,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-children-of-the-night-fy2022"
+     ]
+    },
+    {
+     "fiscal_year": 2021,
+     "tax_period": "202112",
+     "form": "990",
+     "revenue": 2226395,
+     "expenses": 2413180,
+     "net_assets": 3966051,
+     "total_assets": 4823907,
+     "total_liabilities": 857856,
+     "contributions": 2203061,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1426198,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-children-of-the-night-fy2021"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [],
+   "context": [],
+   "derived": {
+    "latest_fy": 2024,
+    "budget": 2178018,
+    "surplus": 665516,
+    "reserves_months": 29.2,
+    "revenue_cagr_3y": 0.085,
+    "contribution_share": 0.9534,
+    "government_share": null,
+    "earned_share": 0.0,
+    "marginal_gift_share": 0.000459,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 0
+   }
+  },
+  {
+   "id": "dreamcatcher-foundation",
+   "name": "The Dreamcatcher Foundation",
+   "legal_name": "The Dreamcatcher Foundation",
+   "ein": "56-2640816",
+   "kind": "chicago",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-dreamcatcher-foundation-exempt"
+   ],
+   "cause_areas": [
+    "sexual-exploitation",
+    "mental-health"
+   ],
+   "areas_served": [
+    "South Side"
+   ],
+   "website": "https://thedreamcatcherfoundation.org",
+   "donate_url": null,
+   "accepts_stock": null,
+   "description": "South Side group founded by survivors that does street outreach, mentoring and support for women and girls leaving the sex trade or at risk of sexual exploitation.",
+   "filings": [
+    {
+     "fiscal_year": 2023,
+     "tax_period": "202312",
+     "form": "990-EZ",
+     "revenue": 132000,
+     "expenses": 146015,
+     "net_assets": null,
+     "total_assets": 27163,
+     "total_liabilities": 27163,
+     "contributions": null,
+     "government_grants": null,
+     "program_service_revenue": null,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": null,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2023"
+     ]
+    },
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202212",
+     "form": "990",
+     "revenue": 292000,
+     "expenses": 262305,
+     "net_assets": 0,
+     "total_assets": 85356,
+     "total_liabilities": 85356,
+     "contributions": 292000,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 0,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2022"
+     ]
+    },
+    {
+     "fiscal_year": 2020,
+     "tax_period": "202012",
+     "form": "990",
+     "revenue": 218850,
+     "expenses": 245111,
+     "net_assets": 0,
+     "total_assets": 163430,
+     "total_liabilities": 163430,
+     "contributions": 218850,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 0,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2020"
+     ]
+    },
+    {
+     "fiscal_year": 2018,
+     "tax_period": "201812",
+     "form": "990",
+     "revenue": 219719,
+     "expenses": 287770,
+     "net_assets": 0,
+     "total_assets": 133959,
+     "total_liabilities": 133959,
+     "contributions": 219719,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 0,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2018"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [
+    {
+     "id": "flag-dreamcatcher-foundation-data-gap-2026-12",
+     "type": "data-gap",
+     "summary": "Data gap for FY2023: no Part IX functional-expense breakdown on file here; no sourced output count.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2023"
+     ]
+    },
+    {
+     "id": "flag-dreamcatcher-foundation-deficit-2026-12",
+     "type": "deficit",
+     "summary": "Expenses exceeded revenue by $14k in FY2023.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2023"
+     ]
+    },
+    {
+     "id": "flag-dreamcatcher-foundation-late-filing-2026-12",
+     "type": "late-filing",
+     "summary": "Latest available filing is FY2023, more than two fiscal years old.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-dreamcatcher-foundation-fy2023"
+     ]
+    }
+   ],
+   "context": [],
+   "derived": {
+    "latest_fy": 2023,
+    "budget": 146015,
+    "surplus": -14015,
+    "reserves_months": null,
+    "revenue_cagr_3y": -0.1551,
+    "contribution_share": null,
+    "government_share": null,
+    "earned_share": null,
+    "marginal_gift_share": 0.006849,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 1
+   }
+  },
+  {
+   "id": "caase",
+   "name": "Chicago Alliance Against Sexual Exploitation",
+   "legal_name": "Chicago Alliance Against Sexualexploitation",
+   "ein": "26-0220074",
+   "kind": "chicago",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-caase-exempt"
+   ],
+   "cause_areas": [
+    "sexual-exploitation"
+   ],
+   "areas_served": [
+    "Citywide"
+   ],
+   "website": "https://www.caase.org",
+   "donate_url": "https://www.caase.org/donate/",
+   "accepts_stock": null,
+   "description": "Provides free legal representation to survivors of sexual violence and exploitation, runs prevention education, and pushes for policy change on the commercial sex trade.",
+   "filings": [
+    {
+     "fiscal_year": 2024,
+     "tax_period": "202412",
+     "form": "990",
+     "revenue": 3207238,
+     "expenses": 3064823,
+     "net_assets": 872797,
+     "total_assets": 1173715,
+     "total_liabilities": 300918,
+     "contributions": 3199949,
+     "government_grants": null,
+     "program_service_revenue": 7250,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2130952,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-caase-fy2024"
+     ]
+    },
+    {
+     "fiscal_year": 2023,
+     "tax_period": "202312",
+     "form": "990",
+     "revenue": 2348147,
+     "expenses": 2435607,
+     "net_assets": 730382,
+     "total_assets": 1101104,
+     "total_liabilities": 370722,
+     "contributions": 2344412,
+     "government_grants": null,
+     "program_service_revenue": 3630,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1673702,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-caase-fy2023"
+     ]
+    },
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202212",
+     "form": "990",
+     "revenue": 2073265,
+     "expenses": 2194716,
+     "net_assets": 817842,
+     "total_assets": 1249913,
+     "total_liabilities": 432071,
+     "contributions": 2055790,
+     "government_grants": null,
+     "program_service_revenue": 16520,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1447023,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-caase-fy2022"
+     ]
+    },
+    {
+     "fiscal_year": 2021,
+     "tax_period": "202112",
+     "form": "990",
+     "revenue": 2625857,
+     "expenses": 2418460,
+     "net_assets": 939293,
+     "total_assets": 1014353,
+     "total_liabilities": 75060,
+     "contributions": 2620259,
+     "government_grants": null,
+     "program_service_revenue": 5598,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1637690,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-caase-fy2021"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [
+    {
+     "id": "flag-caase-data-gap-2026-12",
+     "type": "data-gap",
+     "summary": "Data gap for FY2024: no Part IX functional-expense breakdown on file here; no sourced output count.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-caase-fy2024"
+     ]
+    }
+   ],
+   "context": [],
+   "derived": {
+    "latest_fy": 2024,
+    "budget": 3064823,
+    "surplus": 142415,
+    "reserves_months": 3.4,
+    "revenue_cagr_3y": 0.0689,
+    "contribution_share": 0.9977,
+    "government_share": null,
+    "earned_share": 0.0023,
+    "marginal_gift_share": 0.000326,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 0
+   }
+  },
+  {
+   "id": "covenant-house-illinois",
+   "name": "Covenant House Illinois",
+   "legal_name": "Covenant House Illinois Inc",
+   "ein": "81-2061485",
+   "kind": "chicago",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-covenant-house-illinois-exempt"
+   ],
+   "cause_areas": [
+    "homelessness",
+    "sexual-exploitation"
+   ],
+   "areas_served": [
+    "West Side",
+    "Citywide"
+   ],
+   "website": "https://www.covenanthouse.org/homeless-shelters/chicago-illinois",
+   "donate_url": null,
+   "accepts_stock": null,
+   "description": "Shelter, transitional housing and support for young people aged 18 to 24 who are homeless or at risk of homelessness or human trafficking.",
+   "filings": [
+    {
+     "fiscal_year": 2024,
+     "tax_period": "202406",
+     "form": "990",
+     "revenue": 6766790,
+     "expenses": 4752407,
+     "net_assets": 7459454,
+     "total_assets": 9977529,
+     "total_liabilities": 2518075,
+     "contributions": 6576678,
+     "government_grants": null,
+     "program_service_revenue": 60469,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 3032390,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-covenant-house-illinois-fy2024"
+     ]
+    },
+    {
+     "fiscal_year": 2023,
+     "tax_period": "202306",
+     "form": "990",
+     "revenue": 5729890,
+     "expenses": 3868584,
+     "net_assets": 7526310,
+     "total_assets": 11426192,
+     "total_liabilities": 3899882,
+     "contributions": 5641227,
+     "government_grants": null,
+     "program_service_revenue": 60469,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2462364,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-covenant-house-illinois-fy2023"
+     ]
+    },
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202206",
+     "form": "990",
+     "revenue": 5233842,
+     "expenses": 2774239,
+     "net_assets": 5804031,
+     "total_assets": 9022645,
+     "total_liabilities": 3218614,
+     "contributions": 5132802,
+     "government_grants": null,
+     "program_service_revenue": 101688,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1662003,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-covenant-house-illinois-fy2022"
+     ]
+    },
+    {
+     "fiscal_year": 2021,
+     "tax_period": "202106",
+     "form": "990",
+     "revenue": 4533281,
+     "expenses": 2336702,
+     "net_assets": 3860804,
+     "total_assets": 7763230,
+     "total_liabilities": 3902426,
+     "contributions": 4444949,
+     "government_grants": null,
+     "program_service_revenue": 68811,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 1300379,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-covenant-house-illinois-fy2021"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [
+    {
+     "id": "flag-covenant-house-illinois-data-gap-2026-12",
+     "type": "data-gap",
+     "summary": "Data gap for FY2024: no Part IX functional-expense breakdown on file here; no sourced output count.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-covenant-house-illinois-fy2024"
+     ]
+    }
+   ],
+   "context": [],
+   "derived": {
+    "latest_fy": 2024,
+    "budget": 4752407,
+    "surplus": 2014383,
+    "reserves_months": 18.8,
+    "revenue_cagr_3y": 0.1429,
+    "contribution_share": 0.9719,
+    "government_share": null,
+    "earned_share": 0.0089,
+    "marginal_gift_share": 0.00021,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 0
+   }
+  },
+  {
+   "id": "unity-parenting-and-counseling",
+   "name": "Unity Parenting and Counseling",
+   "legal_name": "Unity Parenting And Counseling Inc",
+   "ein": "36-4029502",
+   "kind": "chicago",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-unity-parenting-and-counseling-exempt"
+   ],
+   "cause_areas": [
+    "homelessness",
+    "mental-health"
+   ],
+   "areas_served": [
+    "South Side"
+   ],
+   "website": "https://unityparenting.org",
+   "donate_url": null,
+   "accepts_stock": null,
+   "description": "Housing, counseling and parenting support for young parents and youth experiencing homelessness.",
+   "filings": [
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202206",
+     "form": "990",
+     "revenue": 8195616,
+     "expenses": 7782805,
+     "net_assets": 1211511,
+     "total_assets": 1605281,
+     "total_liabilities": 393770,
+     "contributions": 8088505,
+     "government_grants": null,
+     "program_service_revenue": 0,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 3597711,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2022"
+     ]
+    },
+    {
+     "fiscal_year": 2021,
+     "tax_period": "202106",
+     "form": "990",
+     "revenue": 7303760,
+     "expenses": 6637950,
+     "net_assets": 1385578,
+     "total_assets": 2121580,
+     "total_liabilities": 736002,
+     "contributions": 7273320,
+     "government_grants": null,
+     "program_service_revenue": 24342,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2881277,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2021"
+     ]
+    },
+    {
+     "fiscal_year": 2020,
+     "tax_period": "202006",
+     "form": "990",
+     "revenue": 5589617,
+     "expenses": 5292671,
+     "net_assets": 824749,
+     "total_assets": 1533807,
+     "total_liabilities": 709058,
+     "contributions": 5442774,
+     "government_grants": null,
+     "program_service_revenue": 146843,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2333651,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2020"
+     ]
+    },
+    {
+     "fiscal_year": 2019,
+     "tax_period": "201906",
+     "form": "990",
+     "revenue": 4692391,
+     "expenses": 4580422,
+     "net_assets": 527783,
+     "total_assets": 685715,
+     "total_liabilities": 157932,
+     "contributions": 4540730,
+     "government_grants": null,
+     "program_service_revenue": 151661,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2030861,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2019"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [
+    {
+     "id": "flag-unity-parenting-and-counseling-data-gap-2026-12",
+     "type": "data-gap",
+     "summary": "Data gap for FY2022: no Part IX functional-expense breakdown on file here; no sourced output count.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2022"
+     ]
+    },
+    {
+     "id": "flag-unity-parenting-and-counseling-late-filing-2026-12",
+     "type": "late-filing",
+     "summary": "Latest available filing is FY2022, more than two fiscal years old.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2022"
+     ]
+    },
+    {
+     "id": "flag-unity-parenting-and-counseling-low-reserves-2026-12",
+     "type": "low-reserves",
+     "summary": "Net assets cover about 1.9 months of FY2022 expenses (under 3).",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-unity-parenting-and-counseling-fy2022"
+     ]
+    }
+   ],
+   "context": [],
+   "derived": {
+    "latest_fy": 2022,
+    "budget": 7782805,
+    "surplus": 412811,
+    "reserves_months": 1.9,
+    "revenue_cagr_3y": 0.2043,
+    "contribution_share": 0.9869,
+    "government_share": null,
+    "earned_share": 0.0,
+    "marginal_gift_share": 0.000128,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 0
+   }
+  },
+  {
+   "id": "la-casa-norte",
+   "name": "La Casa Norte",
+   "legal_name": "La Casa Norte",
+   "ein": "36-4041525",
+   "kind": "chicago",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-la-casa-norte-exempt"
+   ],
+   "cause_areas": [
+    "homelessness"
+   ],
+   "areas_served": [
+    "West Side",
+    "North Side"
+   ],
+   "website": "https://www.lacasanorte.org",
+   "donate_url": "https://www.lacasanorte.org/donate",
+   "accepts_stock": null,
+   "description": "Supportive housing, shelter, food and case management for youth and families experiencing homelessness, centered in Humboldt Park and Back of the Yards.",
+   "filings": [
+    {
+     "fiscal_year": 2024,
+     "tax_period": "202412",
+     "form": "990",
+     "revenue": 10569794,
+     "expenses": 21044609,
+     "net_assets": -789166,
+     "total_assets": 21552570,
+     "total_liabilities": 22341736,
+     "contributions": 8105355,
+     "government_grants": null,
+     "program_service_revenue": 6101,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 4549640,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-la-casa-norte-fy2024"
+     ]
+    },
+    {
+     "fiscal_year": 2023,
+     "tax_period": "202312",
+     "form": "990",
+     "revenue": 7876997,
+     "expenses": 7909522,
+     "net_assets": 9685649,
+     "total_assets": 29882548,
+     "total_liabilities": 20196899,
+     "contributions": 7482025,
+     "government_grants": null,
+     "program_service_revenue": 11682,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 4096641,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-la-casa-norte-fy2023"
+     ]
+    },
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202212",
+     "form": "990",
+     "revenue": 6763070,
+     "expenses": 7026539,
+     "net_assets": 9658176,
+     "total_assets": 17444832,
+     "total_liabilities": 7786656,
+     "contributions": 6391518,
+     "government_grants": null,
+     "program_service_revenue": 19277,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 3523069,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-la-casa-norte-fy2022"
+     ]
+    },
+    {
+     "fiscal_year": 2021,
+     "tax_period": "202112",
+     "form": "990",
+     "revenue": 9325733,
+     "expenses": 6978022,
+     "net_assets": 9921645,
+     "total_assets": 17596315,
+     "total_liabilities": 7674670,
+     "contributions": 8837660,
+     "government_grants": null,
+     "program_service_revenue": 352958,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 3599647,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-la-casa-norte-fy2021"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [
+    {
+     "id": "flag-la-casa-norte-data-gap-2026-12",
+     "type": "data-gap",
+     "summary": "Data gap for FY2024: no Part IX functional-expense breakdown on file here; no sourced output count.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-la-casa-norte-fy2024"
+     ]
+    },
+    {
+     "id": "flag-la-casa-norte-deficit-2026-12",
+     "type": "deficit",
+     "summary": "Expenses exceeded revenue by $10.5M in FY2024 (3 years in a row).",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-la-casa-norte-fy2024"
+     ]
+    },
+    {
+     "id": "flag-la-casa-norte-low-reserves-2026-12",
+     "type": "low-reserves",
+     "summary": "Net assets cover about -0.4 months of FY2024 expenses (under 3).",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-la-casa-norte-fy2024"
+     ]
+    }
+   ],
+   "context": [],
+   "derived": {
+    "latest_fy": 2024,
+    "budget": 21044609,
+    "surplus": -10474815,
+    "reserves_months": -0.4,
+    "revenue_cagr_3y": 0.0426,
+    "contribution_share": 0.7668,
+    "government_share": null,
+    "earned_share": 0.0006,
+    "marginal_gift_share": 4.8e-05,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 3
+   }
+  },
+  {
+   "id": "sarahs-circle",
+   "name": "Sarah's Circle",
+   "legal_name": "Sarahs Circle",
+   "ein": "36-3043662",
+   "kind": "chicago",
+   "status": "active",
+   "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-sarahs-circle-exempt"
+   ],
+   "cause_areas": [
+    "homelessness"
+   ],
+   "areas_served": [
+    "North Side"
+   ],
+   "website": "https://sarahs-circle.org",
+   "donate_url": "https://sarahs-circle.org/donate/",
+   "accepts_stock": null,
+   "description": "Uptown agency offering a daytime drop-in center, interim housing and permanent supportive housing for women experiencing homelessness.",
+   "filings": [
+    {
+     "fiscal_year": 2025,
+     "tax_period": "202506",
+     "form": "990",
+     "revenue": 10013573,
+     "expenses": 7116918,
+     "net_assets": 52486838,
+     "total_assets": 65585352,
+     "total_liabilities": 13098514,
+     "contributions": 8780040,
+     "government_grants": null,
+     "program_service_revenue": 85385,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 3304783,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-sarahs-circle-fy2025"
+     ]
+    },
+    {
+     "fiscal_year": 2024,
+     "tax_period": "202406",
+     "form": "990",
+     "revenue": 10201657,
+     "expenses": 5062491,
+     "net_assets": 49356939,
+     "total_assets": 57576373,
+     "total_liabilities": 8219434,
+     "contributions": 9383814,
+     "government_grants": null,
+     "program_service_revenue": 76002,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2453470,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-sarahs-circle-fy2024"
+     ]
+    },
+    {
+     "fiscal_year": 2023,
+     "tax_period": "202306",
+     "form": "990",
+     "revenue": 10612224,
+     "expenses": 4731107,
+     "net_assets": 43724434,
+     "total_assets": 46621680,
+     "total_liabilities": 2897246,
+     "contributions": 10561305,
+     "government_grants": null,
+     "program_service_revenue": 50867,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2297092,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-sarahs-circle-fy2023"
+     ]
+    },
+    {
+     "fiscal_year": 2022,
+     "tax_period": "202206",
+     "form": "990",
+     "revenue": 6502011,
+     "expenses": 4415646,
+     "net_assets": 37501453,
+     "total_assets": 40442097,
+     "total_liabilities": 2940644,
+     "contributions": 6253594,
+     "government_grants": null,
+     "program_service_revenue": 67942,
+     "exp_program": null,
+     "exp_management": null,
+     "exp_fundraising": null,
+     "top_exec_name": null,
+     "top_exec_title": null,
+     "top_exec_comp": null,
+     "salaries_total": 2172201,
+     "schedule_l_filed": null,
+     "source_ids": [
+      "src-sarahs-circle-fy2022"
+     ]
+    }
+   ],
+   "outputs": [],
+   "impact": {
+    "tier": "C",
+    "measure": "insufficient data",
+    "value": null,
+    "unit": null,
+    "year": null,
+    "evaluator": null,
+    "note": "No dated, org-wide output count yet.",
+    "source_ids": []
+   },
+   "evaluators": {
+    "charity_navigator_score": null,
+    "candid_seal": null,
+    "hli": null,
+    "givewell": null,
+    "gwwc": null,
+    "source_ids": []
+   },
+   "evidence": "none",
+   "flags": [
+    {
+     "id": "flag-sarahs-circle-data-gap-2026-12",
+     "type": "data-gap",
+     "summary": "Data gap for FY2025: no Part IX functional-expense breakdown on file here; no sourced output count.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-sarahs-circle-fy2025"
+     ]
+    },
+    {
+     "id": "flag-sarahs-circle-high-reserves-2026-12",
+     "type": "high-reserves",
+     "summary": "Net assets cover about 88 months of FY2025 expenses (over 24), so a gift mostly adds to reserves in the short run.",
+     "first_seen": "2026-12-07",
+     "cleared": null,
+     "auto": true,
+     "source_ids": [
+      "src-sarahs-circle-fy2025"
+     ]
+    }
+   ],
+   "context": [],
+   "derived": {
+    "latest_fy": 2025,
+    "budget": 7116918,
+    "surplus": 2896655,
+    "reserves_months": 88.5,
+    "revenue_cagr_3y": 0.1548,
+    "contribution_share": 0.8768,
+    "government_share": null,
+    "earned_share": 0.0085,
+    "marginal_gift_share": 0.000141,
+    "program_ratio": null,
+    "admin_ratio": null,
+    "fundraising_ratio": null,
+    "cost_to_raise_1": null,
+    "top_exec_comp": null,
+    "exec_pay_share": null,
+    "exec_pay_trend": null,
+    "deficit_years": 0
+   }
   }
  ],
  "sources": [
@@ -6822,9 +8111,371 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "published": null,
    "accessed": "2026-12-07",
    "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-children-of-the-night-exempt",
+   "title": "Children Of The Night: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/953130408.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-children-of-the-night-fy2024",
+   "title": "Children Of The Night: Form 990 FY2024",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/953130408.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2024 (tax period ending 2024-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F953130408_202412_990_2026020223882314.pdf"
+  },
+  {
+   "id": "src-children-of-the-night-fy2023",
+   "title": "Children Of The Night: Form 990 FY2023",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/953130408.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2023 (tax period ending 2023-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F953130408_202312_990_2025020323065407.pdf"
+  },
+  {
+   "id": "src-children-of-the-night-fy2022",
+   "title": "Children Of The Night: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/953130408.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_12_2023_prefixes_94-99%2F953130408_202212_990_2023120522070625.pdf"
+  },
+  {
+   "id": "src-children-of-the-night-fy2021",
+   "title": "Children Of The Night: Form 990 FY2021",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/953130408.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2021 (tax period ending 2021-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_02_2023_prefixes_81-99%2F953130408_202112_990_2023020720934979.pdf"
+  },
+  {
+   "id": "src-dreamcatcher-foundation-exempt",
+   "title": "The Dreamcatcher Foundation: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/562640816.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-dreamcatcher-foundation-fy2023",
+   "title": "The Dreamcatcher Foundation: Form 990-EZ FY2023",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/562640816.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990-EZ FY2023 (tax period ending 2023-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F562640816_202312_990EZ_2025012223031364.pdf"
+  },
+  {
+   "id": "src-dreamcatcher-foundation-fy2022",
+   "title": "The Dreamcatcher Foundation: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/562640816.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_11_2023_prefixes_54-58%2F562640816_202212_990_2023112422008322.pdf"
+  },
+  {
+   "id": "src-dreamcatcher-foundation-fy2020",
+   "title": "The Dreamcatcher Foundation: Form 990 FY2020",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/562640816.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2020 (tax period ending 2020-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)"
+  },
+  {
+   "id": "src-dreamcatcher-foundation-fy2018",
+   "title": "The Dreamcatcher Foundation: Form 990 FY2018",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/562640816.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2018 (tax period ending 2018-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=06_2019_prefixes_51-56%2F562640816_201812_990_2019062016427322.pdf"
+  },
+  {
+   "id": "src-caase-exempt",
+   "title": "Chicago Alliance Against Sexualexploitation: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/260220074.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-caase-fy2024",
+   "title": "Chicago Alliance Against Sexualexploitation: Form 990 FY2024",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/260220074.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2024 (tax period ending 2024-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F260220074_202412_990_2026012223860339.pdf"
+  },
+  {
+   "id": "src-caase-fy2023",
+   "title": "Chicago Alliance Against Sexualexploitation: Form 990 FY2023",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/260220074.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2023 (tax period ending 2023-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F260220074_202312_990_2025013123053155.pdf"
+  },
+  {
+   "id": "src-caase-fy2022",
+   "title": "Chicago Alliance Against Sexualexploitation: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/260220074.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_01_2024_prefixes_24-26%2F260220074_202212_990_2024010422170805.pdf"
+  },
+  {
+   "id": "src-caase-fy2021",
+   "title": "Chicago Alliance Against Sexualexploitation: Form 990 FY2021",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/260220074.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2021 (tax period ending 2021-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F260220074_202112_990_2023031021072434.pdf"
+  },
+  {
+   "id": "src-covenant-house-illinois-exempt",
+   "title": "Covenant House Illinois Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/812061485.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-covenant-house-illinois-fy2024",
+   "title": "Covenant House Illinois Inc: Form 990 FY2024",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/812061485.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2024 (tax period ending 2024-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F812061485_202406_990_2025042223372112.pdf"
+  },
+  {
+   "id": "src-covenant-house-illinois-fy2023",
+   "title": "Covenant House Illinois Inc: Form 990 FY2023",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/812061485.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2023 (tax period ending 2023-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F812061485_202306_990_2024041522362041.pdf"
+  },
+  {
+   "id": "src-covenant-house-illinois-fy2022",
+   "title": "Covenant House Illinois Inc: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/812061485.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F812061485_202206_990_2023061221437024.pdf"
+  },
+  {
+   "id": "src-covenant-house-illinois-fy2021",
+   "title": "Covenant House Illinois Inc: Form 990 FY2021",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/812061485.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2021 (tax period ending 2021-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)"
+  },
+  {
+   "id": "src-unity-parenting-and-counseling-exempt",
+   "title": "Unity Parenting And Counseling Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364029502.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-unity-parenting-and-counseling-fy2022",
+   "title": "Unity Parenting And Counseling Inc: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364029502.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F364029502_202206_990_2025041123353982.pdf"
+  },
+  {
+   "id": "src-unity-parenting-and-counseling-fy2021",
+   "title": "Unity Parenting And Counseling Inc: Form 990 FY2021",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364029502.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2021 (tax period ending 2021-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_11_2023_prefixes_36-38%2F364029502_202106_990_2023110321861284.pdf"
+  },
+  {
+   "id": "src-unity-parenting-and-counseling-fy2020",
+   "title": "Unity Parenting And Counseling Inc: Form 990 FY2020",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364029502.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2020 (tax period ending 2020-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=05_2021_prefixes_35-36%2F364029502_202006_990_2021050518058823.pdf"
+  },
+  {
+   "id": "src-unity-parenting-and-counseling-fy2019",
+   "title": "Unity Parenting And Counseling Inc: Form 990 FY2019",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364029502.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2019 (tax period ending 2019-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=11_2020_prefixes_27-37%2F364029502_201906_990_2020111817425702.pdf"
+  },
+  {
+   "id": "src-la-casa-norte-exempt",
+   "title": "La Casa Norte: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364041525.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-la-casa-norte-fy2024",
+   "title": "La Casa Norte: Form 990 FY2024",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364041525.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2024 (tax period ending 2024-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F364041525_202412_990_2026030223965590.pdf"
+  },
+  {
+   "id": "src-la-casa-norte-fy2023",
+   "title": "La Casa Norte: Form 990 FY2023",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364041525.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2023 (tax period ending 2023-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F364041525_202312_990_2025021123093459.pdf"
+  },
+  {
+   "id": "src-la-casa-norte-fy2022",
+   "title": "La Casa Norte: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364041525.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_11_2023_prefixes_36-38%2F364041525_202212_990_2023112422010198.pdf"
+  },
+  {
+   "id": "src-la-casa-norte-fy2021",
+   "title": "La Casa Norte: Form 990 FY2021",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364041525.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2021 (tax period ending 2021-12), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F364041525_202112_990_2023012520809600.pdf"
+  },
+  {
+   "id": "src-sarahs-circle-exempt",
+   "title": "Sarahs Circle: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363043662.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code"
+  },
+  {
+   "id": "src-sarahs-circle-fy2025",
+   "title": "Sarahs Circle: Form 990 FY2025",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363043662.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2025 (tax period ending 2025-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F363043662_202506_990_2026030623984412.pdf"
+  },
+  {
+   "id": "src-sarahs-circle-fy2024",
+   "title": "Sarahs Circle: Form 990 FY2024",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363043662.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2024 (tax period ending 2024-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F363043662_202406_990_2025031423211606.pdf"
+  },
+  {
+   "id": "src-sarahs-circle-fy2023",
+   "title": "Sarahs Circle: Form 990 FY2023",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363043662.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2023 (tax period ending 2023-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=download990pdf_01_2024_prefixes_36-37%2F363043662_202306_990_2024010522180582.pdf"
+  },
+  {
+   "id": "src-sarahs-circle-fy2022",
+   "title": "Sarahs Circle: Form 990 FY2022",
+   "publisher": "ProPublica Nonprofit Explorer (IRS e-file data)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363043662.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "Form 990 FY2022 (tax period ending 2022-06), IRS e-file extract via ProPublica API: Part I lines 12/18/22 (revenue, expenses, net assets), Part X lines 16/26 (assets, liabilities), Part VIII lines 1h/2g (contributions, program service revenue); Part IX lines 5+7 (salaries)",
+   "pdf": "https://projects.propublica.org/nonprofits/download-filing?path=IRS%2F363043662_202206_990_2023053121332677.pdf"
   }
  ],
  "changelog": [
+  {
+   "date": "2026-12-07",
+   "summary": "Added a sexual-exploitation cause area with Children of the Night as a national comparison, plus six Chicago orgs: The Dreamcatcher Foundation, CAASE, Covenant House Illinois, Sarah's Circle, La Casa Norte and Unity Parenting and Counseling.",
+   "orgs_changed": [
+    "children-of-the-night",
+    "dreamcatcher-foundation",
+    "caase",
+    "covenant-house-illinois",
+    "unity-parenting-and-counseling",
+    "la-casa-norte",
+    "sarahs-circle"
+   ],
+   "details": [
+    "New cause area sexual-exploitation and a new \"national\" group (US charities outside Chicago doing the same work), shown in their own band.",
+    "Filings for all seven come from the ProPublica API (filings_with_data), so Part IX functional columns, government grants, top-executive names and Schedule L are null for now; impact is Tier C until a dated, org-wide output count is found.",
+    "All seven are 501(c)(3) (ProPublica subsection_code 3).",
+    "Covenant House Illinois has a FY2025 Form 990 on ProPublica without extracted data, so FY2024 is the latest year shown. Unity Parenting and Counseling's latest extracted filing is FY2022.",
+    "News checks found no controversy flags. La Casa Norte appears as respondent in several NLRB case listings (2022, 2025) whose allegations were not shown, so nothing was recorded.",
+    "Not added: Mercy Home for Boys & Girls (EIN 36-2171726; no Form 990 on ProPublica, consistent with a religious filer) and the Salvation Army STOP-IT program (no 990 of its own)."
+   ]
+  },
   {
    "date": "2026-12-07",
    "summary": "Extra run for a spec change: added IRS 501(c) status to every org and a \"501(c)(3) only\" table filter. All 23 orgs with a US EIN are 501(c)(3); Friendship Bench has no US record.",
@@ -6911,7 +8562,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
   "use strict";
   var L = JSON.parse(document.getElementById("charity-data").textContent);
   var SRC = {}; L.sources.forEach(function (s) { SRC[s.id] = s; });
-  var CAUSE = { "mental-health": "Mental health", "homelessness": "Homelessness", "substance-use": "Substance use" };
+  var CAUSE = { "mental-health": "Mental health", "homelessness": "Homelessness", "substance-use": "Substance use", "sexual-exploitation": "Sexual exploitation" };
   var FLAGNAME = { "deficit": "deficit", "low-reserves": "low reserves", "high-reserves": "high reserves", "exec-comp-share": "exec pay share",
     "schedule-l": "Schedule L", "late-filing": "late filing", "spending-drop": "spending drop", "controversy": "controversy", "data-gap": "data gap" };
 
@@ -7065,13 +8716,13 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
   function fillSelect(sel, values, labels) { values.forEach(function (v) { var op = document.createElement("option"); op.value = v; op.textContent = labels ? labels[v] : v; sel.appendChild(op); }); }
   fillSelect($("fCause"), Object.keys(CAUSE), CAUSE);
   var areas = {}; L.orgs.forEach(function (o) { if (o.kind === "chicago") o.areas_served.forEach(function (a) { areas[a] = 1; }); });
-  fillSelect($("fArea"), Object.keys(areas).sort().concat(["Outside the US (benchmarks)"]));
+  fillSelect($("fArea"), Object.keys(areas).sort().concat(["Outside Chicago (national, benchmarks)"]));
   function passes(o) {
     var q = $("fSearch").value.trim().toLowerCase();
     if (q && (o.name + " " + (o.legal_name || "")).toLowerCase().indexOf(q) < 0) return false;
     if ($("fCause").value && (o.cause_areas.indexOf($("fCause").value) < 0 || (o.benchmark_label && o.benchmark_label.indexOf("Mental health") !== 0))) return false;
     var ar = $("fArea").value;
-    if (ar) { if (ar.indexOf("Outside") === 0) { if (o.kind !== "benchmark") return false; } else if (o.areas_served.indexOf(ar) < 0) return false; }
+    if (ar) { if (ar.indexOf("Outside") === 0) { if (o.kind === "chicago") return false; } else if (o.areas_served.indexOf(ar) < 0) return false; }
     if ($("fKind").value && o.kind !== $("fKind").value) return false;
     if ($("fTier").value && o.impact.tier !== $("fTier").value) return false;
     if ($("fC3").checked && o.irs_subsection !== "501(c)(3)") return false;
@@ -7090,7 +8741,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     var h = "<thead><tr>" + '<th class="name" scope="col" data-col="name"' + (sortCol === "name" ? ' aria-sort="' + (sortDir > 0 ? "ascending" : "descending") + '"' : "") + ">Charity" + arrow("name") + "</th>";
     cols.forEach(function (c) { h += '<th scope="col" class="' + (c.left ? "left" : "") + '" data-col="' + c.id + '"' + (sortCol === c.id ? ' aria-sort="' + (sortDir > 0 ? "ascending" : "descending") + '"' : "") + ">" + esc(c.label) + arrow(c.id) + "</th>"; });
     h += "</tr></thead>";
-    var groups = [["chicago", "", "Chicago-area charities"], ["benchmark", "bench", "Global benchmarks for scale (not Chicago)"]];
+    var groups = [["chicago", "", "Chicago-area charities", ""], ["national", "bench", "National comparisons (US, not Chicago)", "same kinds of work outside Chicago"], ["benchmark", "bench", "Global benchmarks for scale (not Chicago)", "not Chicago charities; different outcome measures"]];
     var shown = 0;
     groups.forEach(function (g) {
       var rows = L.orgs.filter(function (o) { return o.kind === g[0] && passes(o); });
@@ -7105,10 +8756,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
       });
       shown += rows.length;
       h += '<tbody class="' + g[1] + '">';
-      if (g[0] === "benchmark") h += '<tr class="bandhead"><td colspan="' + (cols.length + 1) + '">' + esc(g[2]) + ' <span class="muted small">— not Chicago charities; different outcome measures</span></td></tr>';
+      if (g[0] !== "chicago") h += '<tr class="bandhead"><td colspan="' + (cols.length + 1) + '">' + esc(g[2]) + ' <span class="muted small">— ' + esc(g[3]) + "</span></td></tr>";
       rows.forEach(function (o) {
         h += '<tr class="row" data-id="' + esc(o.id) + '" tabindex="0" aria-expanded="' + (!!open[o.id]) + '"><td class="name"><span class="org-name">' + esc(o.name) + "</span>" +
-          '<span class="org-sub ui">' + (o.kind === "benchmark" ? "Benchmark" : (o.legal_name && o.legal_name.toLowerCase() !== o.name.toLowerCase() ? "files as " + esc(o.legal_name) : "EIN " + esc(o.ein))) + "</span></td>";
+          '<span class="org-sub ui">' + (o.kind === "benchmark" ? "Benchmark" : o.kind === "national" ? "National · EIN " + esc(o.ein) : (o.legal_name && o.legal_name.toLowerCase() !== o.name.toLowerCase() ? "files as " + esc(o.legal_name) : "EIN " + esc(o.ein))) + "</span></td>";
         cols.forEach(function (c) { h += '<td class="' + (c.left ? "left" : "num") + '">' + c.html(o) + "</td>"; });
         h += "</tr>";
         if (open[o.id]) h += '<tr class="detail"><td colspan="' + (cols.length + 1) + '">' + detail(o) + "</td></tr>";

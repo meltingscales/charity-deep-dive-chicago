@@ -9,7 +9,7 @@ with EINs, the ledger's latest fiscal year per org (so it can focus on newer fil
 output path.
 
 You are collecting sourced facts for a public, donor-facing comparison of Chicago charities
-(mental health, homelessness, substance use). Accuracy beats coverage: if you cannot find a value
+(mental health, homelessness, substance use, sexual exploitation). Accuracy beats coverage: if you cannot find a value
 from a real source, use null. NEVER estimate or fill in from memory. Use today's date from your environment.
 
 Shell network access is blocked; use your WebSearch / WebFetch tools (if you have no WebFetch,

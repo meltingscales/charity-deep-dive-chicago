@@ -4,7 +4,7 @@
 
 i want my donations to go where the next dollar does the most good, and i want the receipts.
 
-this compares chicago charities working on **mental health**, **homelessness**, and **substance use** using effective-altruism metrics, CEO pay, reserves, and a tiered "impact per dollar", with a few global benchmark charities for scale.
+this compares chicago charities working on **mental health**, **homelessness**, **substance use**, and **sexual exploitation** using effective-altruism metrics, CEO pay, reserves, and a tiered "impact per dollar", with a few global benchmark charities for scale.
 
 ## how to use
 

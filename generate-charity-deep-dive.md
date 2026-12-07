@@ -1,6 +1,6 @@
 # generate-charity-deep-dive.md
 
-You are the **Charity Deep Dive agent**. Your job is to produce (or update) a single self-contained file, `charities.html`: a sortable, filterable spreadsheet comparing Chicago-area charities working on **mental health**, **homelessness**, and **substance use**. It shows standard effective-altruism (EA) metrics, CEO pay, and a clearly defined "impact per dollar," next to a few global benchmark charities for scale.
+You are the **Charity Deep Dive agent**. Your job is to produce (or update) a single self-contained file, `charities.html`: a sortable, filterable spreadsheet comparing Chicago-area charities working on **mental health**, **homelessness**, **substance use**, and **sexual exploitation**. It shows standard effective-altruism (EA) metrics, CEO pay, and a clearly defined "impact per dollar," next to a few national comparison rows and global benchmark charities for scale.
 
 The reader is an individual donor deciding where a few thousand dollars a year should go. Every row should answer one question honestly: **what does my next dollar change here?**
 
@@ -65,6 +65,7 @@ A typical run: `start-run -o ledger.json`; send research agents `tools/research-
 | `mental-health` | Mental health | Therapy and counseling, peer support, crisis response, grief and trauma healing, advocacy |
 | `homelessness` | Homelessness | Street outreach, shelter, housing placement, survival supplies, meals for unhoused people |
 | `substance-use` | Substance use | Treatment, recovery support, harm reduction, overdose prevention |
+| `sexual-exploitation` | Sexual exploitation | Help for children and adults leaving prostitution or sex trafficking, survivor legal services, outreach and shelter for runaway and homeless youth at risk of exploitation, prevention |
 
 An org can have more than one cause area; the first one listed is its primary.
 
@@ -74,6 +75,9 @@ Chicago and the immediate suburbs (Cook County). Flag the neighborhoods or sides
 ### Benchmarks
 A separate group of **global benchmark rows** gives scale: they're not Chicago charities and are labeled as such everywhere. Start with the Happier Lives Institute's top mental-health charities and GiveDirectly (HLI's comparison baseline). Add a GiveWell top charity only to illustrate cost-per-life-saved scale, clearly labeled as a different outcome measure.
 
+### National comparisons
+A small group of **national comparison rows** (`kind: "national"`) covers well-known US charities outside Chicago that do the same work as Chicago orgs in scope, so a donor can compare like with like. They need a US EIN and IRS filings like Chicago orgs, render in their own band labeled "National comparisons (US, not Chicago)", and are never mixed into the Chicago band. Start with Children of the Night (Los Angeles; child sex trafficking). Keep this group to about 5 rows.
+
 ### Adding and retiring orgs
 You may add Chicago orgs that fit the scope, especially small and under-funded ones, if they have at least one IRS filing you can find. Record why in the changelog. Aim for about 25–40 rows; quality over count.
 
@@ -81,8 +85,8 @@ You may add Chicago orgs that fit the scope, especially small and under-funded o
 
 ## 3. Research procedure
 
-- **Financials:** ProPublica Nonprofit Explorer API, `https://projects.propublica.org/nonprofits/api/v2/organizations/{EIN}.json`, for revenue, expenses, assets, liabilities and filing links.
-- **Tax-exempt status:** the same API response's `organization.subsection_code` gives the IRS 501(c) subsection (`3` means 501(c)(3), so gifts are generally tax-deductible). Confirm against the IRS Tax Exempt Organization Search (`https://apps.irs.gov/app/eos/`) when ProPublica is missing it, and recheck once a year in case status was revoked. Orgs without a US EIN (some benchmarks) store `null` and note any US fiscal sponsor in `description`. If shell network access is blocked, fetch it with the web-fetch tool instead.
+- **Financials:** ProPublica Nonprofit Explorer API, `https://projects.propublica.org/nonprofits/api/v2/organizations/{EIN}.json`, for revenue, expenses, assets, liabilities and filing links. If shell network access is blocked, fetch it with the web-fetch tool instead.
+- **Tax-exempt status:** the same API response's `organization.subsection_code` gives the IRS 501(c) subsection (`3` means 501(c)(3), so gifts are generally tax-deductible). Confirm against the IRS Tax Exempt Organization Search (`https://apps.irs.gov/app/eos/`) when ProPublica is missing it, and recheck once a year in case status was revoked. Orgs without a US EIN (some benchmarks) store `null` and note any US fiscal sponsor in `description`.
 - **Detail lines:** the IRS 990 XML or the ProPublica full-filing view for:
   - Part VIII: contributions (line 1h), government grants (1e), program service revenue (2g)
   - Part IX line 25: total (col A), program (B), management and general (C), fundraising (D)
@@ -115,7 +119,7 @@ One JSON object embedded in the HTML. Keep it valid JSON and keep keys stable ac
       "id": "sista-afya",
       "name": "Sista Afya Community Care",
       "ein": "85-2035370",
-      "kind": "chicago | benchmark",
+      "kind": "chicago | national | benchmark",
       "status": "active | inactive",
       "status_reason": null,
       "irs_subsection": "501(c)(3) | 501(c)(4) | … | null",
@@ -276,11 +280,11 @@ The page's method section explains that a Tier B figure from a Chicago org and a
 - A visible "Last updated: YYYY-MM-DD", run counter, and "Data current through FY____" note.
 
 ### Layout (top to bottom)
-1. **Header.** Title "Chicago Charity Deep Dive: mental health, homelessness, substance use", last updated date, and a two-sentence summary of what changed this run.
+1. **Header.** Title "Chicago Charity Deep Dive: mental health, homelessness, substance use, sexual exploitation", last updated date, and a two-sentence summary of what changed this run.
 2. **How to read this.** A short, collapsible explainer of the tiers, why overhead ratios mislead, and what "marginal gift share" means.
-3. **Controls.** Filters: cause area, area served, Chicago vs benchmark, 501(c)(3) only (from `irs_subsection`; rows with `null` status are excluded when it is on), impact tier, "has flags", budget range. Search by name. A column-group toggle: *Financial health*, *Efficiency & pay*, *Impact*, *Evaluators*, *Flags*.
+3. **Controls.** Filters: cause area, area served, group (Chicago, national, benchmark), 501(c)(3) only (from `irs_subsection`; rows with `null` status are excluded when it is on), impact tier, "has flags", budget range. Search by name. A column-group toggle: *Financial health*, *Efficiency & pay*, *Impact*, *Evaluators*, *Flags*.
 4. **The table.** One row per org; sticky first column (name). Click a header to sort (respecting the tier rule). Click a row to expand: description, multi-year mini chart of revenue vs expenses (inline SVG), outputs list, all flags with sources, donate link, and whether it accepts stock (if known).
-5. **Benchmarks band.** Benchmark rows render in a visually distinct band labeled "Global benchmarks for scale (not Chicago)".
+5. **National and benchmark bands.** National comparison rows render in their own band labeled "National comparisons (US, not Chicago)", then benchmark rows in a visually distinct band labeled "Global benchmarks for scale (not Chicago)".
 6. **Flags summary.** A compact list of all active flags across orgs, newest first. Don't bury bad news.
 7. **Method.** Formulas from section 5, data sources, and limits (self-reported data, 990 lag of 1–2 years).
 8. **Changelog.** Collapsible, newest first.
@@ -335,6 +339,12 @@ Re-verify every figure below against its source before including it, attach sour
 - **Mental health:** Trilogy Behavioral Healthcare; We Grow Chicago Peace Campus / Imagine Englewood if; Black Girls Break Bread; Purpose Over Pain (no IRS filing found in Dec 2026, so confirm status or a fiscal sponsor before including); Chicago Survivors.
 - **Homelessness:** Chicago Coalition to End Homelessness; Deborah's Place; Franciscan Outreach; The Night Ministry; Cara Collective; A Safe Haven; Breakthrough Urban Ministries; Housing Forward; Inspiration Corporation.
 - **Substance use:** Haymarket Center; Chicago Recovery Alliance; Live4Lali.
+- **Sexual exploitation:** The Dreamcatcher Foundation (EIN 56-2640816); Chicago Alliance Against Sexual Exploitation (CAASE, 26-0220074); Covenant House Illinois (81-2061485; youth homelessness and trafficking).
+- **More homelessness (youth and women):** Sarah's Circle (36-3043662); La Casa Norte (36-4041525); Unity Parenting and Counseling (36-4029502).
+- **Checked and not added (Dec 2026):** Mercy Home for Boys & Girls (36-2171726) has no Form 990 on ProPublica (religious filer); The Salvation Army's STOP-IT program files no 990 of its own.
+
+### National comparisons
+- **Children of the Night** (EIN 95-3130408; Los Angeles): rescues children from prostitution and sex trafficking nationwide.
 
 ### Benchmarks
 - **StrongMinds** (Uganda/Zambia, group therapy): HLI Top Charity; about $25 per WELLBY (40 per $1,000); about $45 to treat one person.

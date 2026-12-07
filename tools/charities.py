@@ -32,8 +32,8 @@ TAG_RE = re.compile(
     r'(<script type="application/json" id="charity-data">)(.*?)(</script>)', re.S
 )
 
-CAUSES = {"mental-health", "homelessness", "substance-use"}
-KINDS = {"chicago", "benchmark"}
+CAUSES = {"mental-health", "homelessness", "substance-use", "sexual-exploitation"}
+KINDS = {"chicago", "national", "benchmark"}
 STATUSES = {"active", "inactive"}
 FORMS = {"990", "990-EZ", "990-N"}
 TIERS = {"A", "B", "C"}
@@ -324,8 +324,8 @@ def check(ledger, against="HEAD", allow_extra=False, today=None):
         elif o["irs_subsection"] is not None:
             if not IRS_SUBSECTION_RE.match(str(o["irs_subsection"])): E("%s: bad irs_subsection" % w)
             refs("%s irs_subsection" % w, o.get("irs_subsection_source_ids"))
-        if o.get("kind") == "chicago" and not o.get("ein"):
-            E("%s: chicago org without EIN" % w)
+        if o.get("kind") in ("chicago", "national") and not o.get("ein"):
+            E("%s: %s org without EIN" % (w, o.get("kind")))
         fys = [f.get("fiscal_year") for f in o.get("filings", [])]
         if len(fys) != len(set(fys)):
             E("%s: duplicate fiscal years" % w)
