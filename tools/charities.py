@@ -44,6 +44,7 @@ FLAG_TYPES = {
 }
 AUTO_TYPES = FLAG_TYPES - {"controversy"}
 OUTPUT_KINDS = {"output", "outcome"}
+IRS_SUBSECTION_RE = re.compile(r"^501\(c\)\(\d{1,2}\)$")
 BASES = {"self-reported", "independent", "evaluator"}
 DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 RAW_NUM_FIELDS = [
@@ -318,6 +319,11 @@ def check(ledger, against="HEAD", allow_extra=False, today=None):
         if not o.get("cause_areas") or not set(o["cause_areas"]) <= CAUSES:
             E("%s: bad cause_areas" % w)
         if o.get("evidence") not in EVIDENCE: E("%s: bad evidence" % w)
+        if "irs_subsection" not in o:
+            E("%s: irs_subsection missing (use null if no US record)" % w)
+        elif o["irs_subsection"] is not None:
+            if not IRS_SUBSECTION_RE.match(str(o["irs_subsection"])): E("%s: bad irs_subsection" % w)
+            refs("%s irs_subsection" % w, o.get("irs_subsection_source_ids"))
         if o.get("kind") == "chicago" and not o.get("ein"):
             E("%s: chicago org without EIN" % w)
         fys = [f.get("fiscal_year") for f in o.get("filings", [])]
@@ -517,6 +523,7 @@ def import_research(led, items, accessed):
             org = {
                 "id": oid, "name": g["name"], "legal_name": g.get("legal_name"), "ein": g.get("ein"),
                 "kind": "chicago", "status": "active", "status_reason": None,
+                "irs_subsection": None, "irs_subsection_source_ids": [],
                 "cause_areas": g["cause_areas"], "areas_served": g.get("areas_served") or [],
                 "website": g.get("website"), "donate_url": g.get("donate_url"),
                 "accepts_stock": g.get("accepts_stock"), "description": g["description"],
@@ -528,6 +535,15 @@ def import_research(led, items, accessed):
                                "givewell": None, "gwwc": None, "source_ids": []},
                 "evidence": "none", "flags": [], "context": [], "derived": {},
             }
+            sub = g.get("irs_subsection")
+            if sub:
+                ein_d = (g.get("ein") or "").replace("-", "")
+                org["irs_subsection"] = sub
+                org["irs_subsection_source_ids"] = [_src(
+                    led, "src-%s-exempt" % oid, title="%s: IRS exempt-organization record" % (g.get("legal_name") or g["name"]),
+                    publisher="ProPublica Nonprofit Explorer (IRS Business Master File)",
+                    url="https://projects.propublica.org/nonprofits/api/v2/organizations/%s.json" % ein_d,
+                    locator="organization.subsection_code", accessed=accessed)]
             led["orgs"].append(org)
             by_ein[org["ein"]] = org
             report.append("added org %s (%s)" % (org["id"], org["ein"]))

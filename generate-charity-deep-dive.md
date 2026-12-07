@@ -119,6 +119,7 @@ One JSON object embedded in the HTML. Keep it valid JSON and keep keys stable ac
       "status": "active | inactive",
       "status_reason": null,
       "irs_subsection": "501(c)(3) | 501(c)(4) | … | null",
+      "irs_subsection_source_ids": ["src-…"],
       "cause_areas": ["mental-health"],
       "areas_served": ["South Side"],
       "website": "https://…",

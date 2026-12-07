@@ -146,6 +146,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
       <label>Group<select id="fKind"><option value="">Chicago + benchmarks</option><option value="chicago">Chicago only</option><option value="benchmark">Benchmarks only</option></select></label>
       <label>Impact tier<select id="fTier"><option value="">All</option><option value="A">A: evaluator estimate</option><option value="B">B: cost per output</option><option value="C">C: insufficient data</option></select></label>
       <label>Budget<select id="fBudget"><option value="">Any</option><option value="0-1000000">Under $1M</option><option value="1000000-10000000">$1M to $10M</option><option value="10000000-50000000">$10M to $50M</option><option value="50000000-1e15">Over $50M</option></select></label>
+      <label class="check"><input type="checkbox" id="fC3"> 501(c)(3) only</label>
       <label class="check"><input type="checkbox" id="fFlags"> Has active flags (excl. data gaps)</label>
     </div>
     <div class="groups" id="groupToggles" aria-label="Column groups"></div>
@@ -175,8 +176,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
  "meta": {
   "version": 1,
   "created": "2026-12-06",
-  "last_run": "2026-12-06",
-  "run_count": 1,
+  "last_run": "2026-12-07",
+  "run_count": 2,
   "marginal_gift": 1000
  },
  "orgs": [
@@ -188,6 +189,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-sista-afya-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -379,6 +384,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-orange-tent-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -586,6 +595,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-nami-chicago-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -772,6 +785,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-south-side-help-center-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -967,6 +984,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-thresholds-exempt"
+   ],
    "cause_areas": [
     "mental-health",
     "substance-use",
@@ -1162,6 +1183,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-trilogy-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -1359,6 +1384,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-imagine-englewood-if-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -1556,6 +1585,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-chicago-survivors-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -1755,6 +1788,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-cceh-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -1949,6 +1986,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-deborahs-place-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -2124,6 +2165,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-franciscan-outreach-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -2325,6 +2370,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-night-ministry-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -2530,6 +2579,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-cara-collective-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -2716,6 +2769,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-a-safe-haven-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -2905,6 +2962,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-breakthrough-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -3082,6 +3143,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-housing-forward-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -3283,6 +3348,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-inspiration-corp-exempt"
+   ],
    "cause_areas": [
     "homelessness"
    ],
@@ -3473,6 +3542,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-haymarket-center-exempt"
+   ],
    "cause_areas": [
     "substance-use"
    ],
@@ -3671,6 +3744,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-chicago-recovery-alliance-exempt"
+   ],
    "cause_areas": [
     "substance-use"
    ],
@@ -3884,6 +3961,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "chicago",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-live4lali-exempt"
+   ],
    "cause_areas": [
     "substance-use"
    ],
@@ -4085,6 +4166,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "benchmark",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-strongminds-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -4239,6 +4324,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "benchmark",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": null,
+   "irs_subsection_source_ids": [],
    "cause_areas": [
     "mental-health"
    ],
@@ -4248,7 +4335,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "website": "https://www.friendshipbenchzimbabwe.org",
    "donate_url": "https://www.friendshipbenchzimbabwe.org/donate",
    "accepts_stock": null,
-   "description": "Friendship Bench is a Zimbabwean NGO that trains lay health workers, often older women, to deliver free problem-solving talk therapy in communities.",
+   "description": "Friendship Bench is a Zimbabwean NGO that trains lay health workers, often older women, to deliver free problem-solving talk therapy in communities. It has no US EIN; check with it whether US gifts can go through a tax-deductible channel.",
    "filings": [],
    "outputs": [
     {
@@ -4335,6 +4422,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "benchmark",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-givedirectly-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -4452,6 +4543,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "kind": "benchmark",
    "status": "active",
    "status_reason": null,
+   "irs_subsection": "501(c)(3)",
+   "irs_subsection_source_ids": [
+    "src-against-malaria-foundation-exempt"
+   ],
    "cause_areas": [
     "mental-health"
    ],
@@ -6520,9 +6615,252 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
    "published": null,
    "accessed": "2026-12-06",
    "locator": "Form 990 FY2025, Part I lines 12/18/22, Part X lines 16/26, Part VIII line 1h"
+  },
+  {
+   "id": "src-sista-afya-exempt",
+   "title": "Sista Afya Community Care NFP: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/852035370.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-orange-tent-exempt",
+   "title": "Feeding People Through Plants NFP: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/880980122.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-nami-chicago-exempt",
+   "title": "NAMI Chicago: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363075407.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-south-side-help-center-exempt",
+   "title": "South Side Help Center Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363532259.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-thresholds-exempt",
+   "title": "The Thresholds: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/362518901.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-trilogy-exempt",
+   "title": "Trilogy Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/362795409.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-imagine-englewood-if-exempt",
+   "title": "Imagine Englewood If Nfp: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/300089837.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-chicago-survivors-exempt",
+   "title": "Chicago Survivors Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364723857.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-cceh-exempt",
+   "title": "Chicago Coalition To End Homelessness: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363292607.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-deborahs-place-exempt",
+   "title": "Deborahs Place: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363382973.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-franciscan-outreach-exempt",
+   "title": "Franciscan Outreach: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/362928835.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-night-ministry-exempt",
+   "title": "The Night Ministry: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363145764.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-cara-collective-exempt",
+   "title": "Cara Program: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364268095.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-a-safe-haven-exempt",
+   "title": "A Safe Haven Foundation: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/364444200.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-breakthrough-exempt",
+   "title": "Breakthrough Urban Ministries Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363810926.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-housing-forward-exempt",
+   "title": "Housing Forward: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363876660.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-inspiration-corp-exempt",
+   "title": "Inspiration Corporation: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363673980.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-haymarket-center-exempt",
+   "title": "McDermott Center: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/237249912.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-chicago-recovery-alliance-exempt",
+   "title": "Chicago Recovery Alliance: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/363809778.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-live4lali-exempt",
+   "title": "Live 4 Lali Inc: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/264320802.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-strongminds-exempt",
+   "title": "StrongMinds: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/462090059.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-givedirectly-exempt",
+   "title": "GiveDirectly: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/271661997.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
+  },
+  {
+   "id": "src-against-malaria-foundation-exempt",
+   "title": "Against Malaria Foundation: IRS exempt-organization record",
+   "publisher": "ProPublica Nonprofit Explorer (IRS Business Master File)",
+   "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/203069841.json",
+   "published": null,
+   "accessed": "2026-12-07",
+   "locator": "organization.subsection_code = 3 (501(c)(3)); deductibility_code = 1 (contributions deductible)"
   }
  ],
  "changelog": [
+  {
+   "date": "2026-12-07",
+   "summary": "Extra run for a spec change: added IRS 501(c) status to every org and a \"501(c)(3) only\" table filter. All 23 orgs with a US EIN are 501(c)(3); Friendship Bench has no US record.",
+   "orgs_changed": [
+    "sista-afya",
+    "orange-tent",
+    "nami-chicago",
+    "south-side-help-center",
+    "thresholds",
+    "trilogy",
+    "imagine-englewood-if",
+    "chicago-survivors",
+    "cceh",
+    "deborahs-place",
+    "franciscan-outreach",
+    "night-ministry",
+    "cara-collective",
+    "a-safe-haven",
+    "breakthrough",
+    "housing-forward",
+    "inspiration-corp",
+    "haymarket-center",
+    "chicago-recovery-alliance",
+    "live4lali",
+    "strongminds",
+    "friendship-bench",
+    "givedirectly",
+    "against-malaria-foundation"
+   ],
+   "details": [
+    "Status from the ProPublica API field organization.subsection_code (IRS Business Master File), accessed 2026-12-07. Every US org returned code 3 with deductibility code 1.",
+    "Friendship Bench (Zimbabwe) has no US EIN, so irs_subsection is null and the 501(c)(3) filter hides it.",
+    "No new filings: ProPublica shows no fiscal year newer than the ledger for any org. The previous run was 2026-12-06, so no impact, evaluator or news changes were researched.",
+    "Tooling: check now requires irs_subsection (null or 501(c)(N)) with a source; import and the research brief carry the field for new orgs."
+   ]
+  },
   {
    "date": "2026-12-06",
    "summary": "First run: built the tracker with 20 Chicago-area charities and 4 global benchmarks from IRS e-file data (FY2021-FY2025) and evaluator pages. HLI's December 2026 updates raised StrongMinds to about 70 WELLBYs per $1,000 and moved Friendship Bench to Honourable Mention.",
@@ -6736,6 +7074,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     if (ar) { if (ar.indexOf("Outside") === 0) { if (o.kind !== "benchmark") return false; } else if (o.areas_served.indexOf(ar) < 0) return false; }
     if ($("fKind").value && o.kind !== $("fKind").value) return false;
     if ($("fTier").value && o.impact.tier !== $("fTier").value) return false;
+    if ($("fC3").checked && o.irs_subsection !== "501(c)(3)") return false;
     if ($("fFlags").checked && !activeFlags(o).some(function (f) { return f.type !== "data-gap"; })) return false;
     var b = $("fBudget").value;
     if (b) { var r = b.split("-").map(Number), v = o.derived.budget; if (v == null || v < r[0] || v >= r[1]) return false; }
@@ -6814,7 +7153,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     if (f) h += '<p class="small ui">Latest filing: Form ' + esc(f.form) + " FY" + f.fiscal_year + (f.tax_period ? " (period ending " + f.tax_period.slice(0, 4) + "-" + f.tax_period.slice(4) + ")" : "") + ". Revenue " + esc(dollars(f.revenue)) + ", expenses " + esc(dollars(f.expenses)) + ", net assets " + esc(dollars(f.net_assets)) + (f.total_liabilities != null ? ", liabilities " + esc(dollars(f.total_liabilities)) : "") + ". " + srcLinks(f.source_ids) + "</p>";
     h += '<div class="chart">' + chart(o) + "</div>";
     h += '<p class="small ui">' + (o.donate_url ? '<a href="' + esc(o.donate_url) + '" target="_blank" rel="noopener">Donate</a> · ' : "") + (o.website ? '<a href="' + esc(o.website) + '" target="_blank" rel="noopener">Website</a> · ' : "") +
-      "Accepts stock: " + (o.accepts_stock === true ? "yes" : o.accepts_stock === false ? "not mentioned on site" : "unknown") + "</p>";
+      "Accepts stock: " + (o.accepts_stock === true ? "yes" : o.accepts_stock === false ? "not mentioned on site" : "unknown") +
+      " · IRS status: " + (o.irs_subsection ? esc(o.irs_subsection) + (o.irs_subsection === "501(c)(3)" ? " (gifts generally tax-deductible)" : "") : "no US tax-exempt record") + "</p>";
     h += "</div><div>";
     h += "<h3>Impact</h3><p class=\"small\"><span class=\"badge t" + o.impact.tier + '">' + o.impact.tier + "</span>" + esc(o.impact.measure) + ". " + esc(o.impact.note) + " " + srcLinks(o.impact.source_ids) + "</p>";
     h += "<h3>Outputs and figures</h3>";
@@ -6838,7 +7178,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
   $("tbl").addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.row")) { e.preventDefault(); var id = e.target.getAttribute("data-id"); open[id] = !open[id]; renderTable(); var el = document.querySelector('tr.row[data-id="' + id + '"]'); if (el) el.focus(); }
   });
-  ["fSearch", "fCause", "fArea", "fKind", "fTier", "fBudget", "fFlags"].forEach(function (id) { $(id).addEventListener(id === "fSearch" ? "input" : "change", renderTable); });
+  ["fSearch", "fCause", "fArea", "fKind", "fTier", "fBudget", "fC3", "fFlags"].forEach(function (id) { $(id).addEventListener(id === "fSearch" ? "input" : "change", renderTable); });
 
   var gt = $("groupToggles");
   gt.innerHTML = '<span class="muted">Columns:</span>' + GROUPS.map(function (g) { return '<label><input type="checkbox" data-g="' + g[0] + '"' + (show[g[0]] ? " checked" : "") + "> " + esc(g[1]) + "</label>"; }).join("");

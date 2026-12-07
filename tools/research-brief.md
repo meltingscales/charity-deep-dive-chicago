@@ -26,6 +26,7 @@ and say so in `notes`; do not route around blocks.
    compnsatncurrofcr, othrsalwages, pdf_url. Keep only the most recent 4 fiscal years.
    Also note `filings_without_data` entries for newer years (year, form, pdf_url) if any.
    Fiscal year = tax_prd_yr as ProPublica reports it.
+   Also record `organization.subsection_code` from the same response as `irs_subsection` (`3` → "501(c)(3)", `4` → "501(c)(4)", and so on; null if absent).
 3. **Newest filing detail.** Fetch the human org page
    `https://projects.propublica.org/nonprofits/organizations/<EIN digits>`. It may show a NEWER fiscal year than
    the API (from e-filed XML). If it does, record that year's figures too (revenue, expenses, net assets, total assets,
@@ -56,6 +57,7 @@ Write ONE JSON file at the path given in your assignment (outside the repo): a J
   "name": "Official public name",
   "legal_name": "Name on the 990",
   "ein": "NN-NNNNNNN",
+  "irs_subsection": "501(c)(3)",
   "include": true,
   "include_reason": "why or why not (e.g. no IRS filing found)",
   "areas_served": ["South Side" | "West Side" | "North Side" | "Citywide" | "Suburban" | "Far South Side"],
