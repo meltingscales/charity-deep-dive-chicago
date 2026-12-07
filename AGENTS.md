@@ -1,0 +1,1 @@
+Read `generate-charity-deep-dive.md` and follow it. It is the full spec for this repo: the monthly run procedure, the ledger format, the metrics, the `charities.html` layout, and the self-check. Never commit personal financial data; this repo is public.
