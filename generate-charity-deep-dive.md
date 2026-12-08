@@ -31,7 +31,7 @@ Never delete history. Old fiscal years stay in each org's `filings` array. An or
 | `python3 tools/charities.py extract -o ledger.json` | Write the embedded ledger to a JSON file (omit `-o` to print it). |
 | `python3 tools/charities.py embed ledger.json` | Put an edited ledger back into `charities.html`, escaped and round-trip verified. |
 | `python3 tools/charities.py derive` | Recompute every derived metric in section 5 from the raw filing fields, in place. Derived numbers are never typed by hand. |
-| `python3 tools/charities.py check` | Run the section 8 self-check: schema, enum values, dates, every `source_id` resolves, every non-null raw number has a source, derived values match `derive`, nothing deleted versus the last commit (`--against REF`, default `HEAD`), `run_count` went up, and the once-a-month rule. Exits non-zero on failure. |
+| `python3 tools/charities.py check` | Run the section 8 self-check: schema, enum values (including people-count `intensity`), dates, every `source_id` resolves, every non-null raw number has a source, derived values match `derive`, nothing deleted versus the last commit (`--against REF`, default `HEAD`), `run_count` went up, and the once-a-month rule. Exits non-zero on failure. |
 | `python3 tools/charities.py stats` | Print counts by cause area, impact tier, and flag. |
 | `python3 tools/charities.py status` | Say whether a run is allowed this calendar month (exit 3 if not, with the next allowed date). |
 | `python3 tools/charities.py start-run -o ledger.json` | Enforce the once-a-month rule, set `meta.last_run` to today, bump `run_count`, and write a scratch ledger to edit. |
@@ -91,7 +91,7 @@ You may add Chicago orgs that fit the scope, especially small and under-funded o
   - Part VIII: contributions (line 1h), government grants (1e), program service revenue (2g)
   - Part IX line 25: total (col A), program (B), management and general (C), fundraising (D)
   - Part VII / Schedule J: compensation of the top executive (base + bonus + other)
-  - Part III: program accomplishments, often with people-served counts
+  - Part III: program accomplishments, often with people-served counts (record an org-wide count of people served whenever one exists, for section 5.4)
   - Schedule L: transactions with interested persons
   - Form 990-EZ filers don't have Part IX columns: store `null` for the ratios and note it.
 - **Impact:** the org's own annual or impact reports (label `self-reported`), independent evaluations, and evaluator pages (HLI, GiveWell, GWWC, Charity Navigator, Candid).
@@ -160,6 +160,9 @@ One JSON object embedded in the HTML. Keep it valid JSON and keep keys stable ac
           "value": 0,
           "kind": "output | outcome",
           "basis": "self-reported | independent | evaluator",
+          "people": true,
+          "intensity": "contact | episodic | ongoing",
+          "intensity_note": "One line: what service most counted people get",
           "source_ids": ["src-…"]
         }
       ],
@@ -214,6 +217,8 @@ One JSON object embedded in the HTML. Keep it valid JSON and keep keys stable ac
 
 Flags are cleared by setting `cleared` to a date, never by deleting them.
 
+`people`, `intensity` and `intensity_note` are optional on an output and go together. Set `people: true` only when `value` counts people served across the whole org in that year (`kind` must be `output`). Visits, meals, nights, cases, attendance and single-program counts don't qualify; leave `people` off for them.
+
 ---
 
 ## 5. Metrics
@@ -255,7 +260,17 @@ Shown as one column with a tier badge. **Never sort different tiers against each
 
 The page's method section explains that a Tier B figure from a Chicago org and a Tier A figure from a benchmark measure different things, and that the gap is still informative about scale.
 
-### 5.4 Automatic flags (computed by `derive`, then reviewed)
+### 5.4 Cost per person served (grouped by intensity, shown as a range)
+
+A separate column from the impact tier, computed for every org that has an output with `people: true`, including orgs with a Tier A figure. It's noisy, so it's built to be compared only within a group:
+
+- **Formula.** `exp_program` (or `expenses` if Part IX is missing, noted) ÷ the people count. The filing may be from the same fiscal year as the count or one year either side; `derive` picks the closest year, then the most recent count, and the cell marks a one-year gap with "±1 yr".
+- **Intensity.** Each people count carries how much service most counted people get: `contact` (one-off, like an outreach stop or hotline call), `episodic` (repeated but time-limited, like shelter stays or a course of therapy) or `ongoing` (long-term treatment, residential care or housing). Choose it from the org's own program description and say why in `intensity_note`. When programs are mixed, use the service most counted people receive.
+- **Display.** Cells show the intensity and a range (under $100, $100–250, $250–500, $500–1k, $1k–2.5k, $2.5k–5k, $5k–10k, $10k–25k, $25k+), never the exact figure; the tooltip has the exact figure, the formula inputs and the intensity note.
+- **Sorting.** Intensity group first (contact, episodic, ongoing), then value within the group, in both directions.
+- **Wording.** Like Tier B, this is a cost, not an outcome. A higher figure within a group can mean deeper care, and every count is defined by the charity itself.
+
+### 5.5 Automatic flags (computed by `derive`, then reviewed)
 
 - `deficit`: expenses exceeded revenue in the latest year (note if two years in a row)
 - `low-reserves`: under 3 months
@@ -281,8 +296,8 @@ The page's method section explains that a Tier B figure from a Chicago org and a
 
 ### Layout (top to bottom)
 1. **Header.** Title "Chicago Charity Deep Dive: mental health, homelessness, substance use, sexual exploitation", last updated date, and a two-sentence summary of what changed this run.
-2. **How to read this.** A short, collapsible explainer of the tiers, why overhead ratios mislead, and what "marginal gift share" means.
-3. **Controls.** Filters: cause area, area served, group (Chicago, national, benchmark), 501(c)(3) only (from `irs_subsection`; rows with `null` status are excluded when it is on), impact tier, "has flags", budget range. Search by name. A column-group toggle: *Financial health*, *Efficiency & pay*, *Impact*, *Evaluators*, *Flags*.
+2. **How to read this.** A short, collapsible explainer of the tiers, cost per person served and its intensity groups, why overhead ratios mislead, and what "marginal gift share" means.
+3. **Controls.** Filters: cause area, area served, group (Chicago, national, benchmark), 501(c)(3) only (from `irs_subsection`; rows with `null` status are excluded when it is on), impact tier, "has flags", budget range. Search by name. A column-group toggle: *Financial health*, *Efficiency & pay*, *Impact* (impact per dollar, cost per person served, evidence), *Evaluators*, *Flags*.
 4. **The table.** One row per org; sticky first column (name). Click a header to sort (respecting the tier rule). Click a row to expand: description, multi-year mini chart of revenue vs expenses (inline SVG), outputs list, all flags with sources, donate link, and whether it accepts stock (if known).
 5. **National and benchmark bands.** National comparison rows render in their own band labeled "National comparisons (US, not Chicago)", then benchmark rows in a visually distinct band labeled "Global benchmarks for scale (not Chicago)".
 6. **Flags summary.** A compact list of all active flags across orgs, newest first. Don't bury bad news.
@@ -361,6 +376,7 @@ Run `python3 tools/charities.py check` first; it covers the mechanical items. Th
 - [ ] Every non-null raw number has a source with a fiscal year and locator.
 - [ ] Derived values match a fresh `derive`.
 - [ ] No Tier B cell is labeled as impact or outcome; the default sort respects tiers.
+- [ ] Every `people: true` output really counts people served org-wide (not visits or one program), and its `intensity` matches the org's own description.
 - [ ] Every `controversy` flag links to a credible source; Schedule L flags are worded neutrally.
 - [ ] No personal financial data anywhere in the repo.
 - [ ] The page renders entirely from the embedded ledger, offline, with no console errors.

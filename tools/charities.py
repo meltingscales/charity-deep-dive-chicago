@@ -4,10 +4,11 @@
 Commands:
   extract [-o FILE]        print / write the embedded ledger JSON
   embed FILE               put a ledger back into charities.html (escaped, round-trip verified)
-  derive                   recompute derived metrics, Tier B impact values and automatic flags, in place
+  derive                   recompute derived metrics, Tier B impact values, cost per person served
+                           and automatic flags, in place
   check [--against REF] [--allow-extra-run]
                            run the self-check (spec section 8); exits non-zero on failure
-  stats                    counts by cause area, impact tier and flag type
+  stats                    counts by cause area, impact tier, cost-per-person intensity and flag type
   status [--date D]        say whether a run is allowed this month (exit 3 if not)
   start-run [-o ledger.json] [--date D] [--allow-extra-run]
                            enforce once-a-month, bump last_run/run_count, write a scratch ledger
@@ -44,6 +45,13 @@ FLAG_TYPES = {
 }
 AUTO_TYPES = FLAG_TYPES - {"controversy"}
 OUTPUT_KINDS = {"output", "outcome"}
+# how much service one counted person gets (spec section 5.4); the order is the sort order
+INTENSITIES = ["contact", "episodic", "ongoing"]
+# display buckets for cost per person served: (upper bound exclusive, label); None = no upper bound
+PER_PERSON_BUCKETS = [
+    (100, "under $100"), (250, "$100–250"), (500, "$250–500"), (1000, "$500–1k"),
+    (2500, "$1k–2.5k"), (5000, "$2.5k–5k"), (10000, "$5k–10k"), (25000, "$10k–25k"), (None, "$25k+"),
+]
 IRS_SUBSECTION_RE = re.compile(r"^501\(c\)\(\d{1,2}\)$")
 BASES = {"self-reported", "independent", "evaluator"}
 DATE_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
@@ -174,8 +182,45 @@ def derive_org(org, meta):
         else:
             imp["value"] = None
 
+    d["per_person"] = per_person(org, fs)
+
     if org["kind"] == "chicago" and org.get("status") == "active" and fs:
         auto_flags(org, fs, today)
+
+
+def per_person(org, fs):
+    """Cost per person served (spec section 5.4).
+
+    Program expense (or total expense when Part IX col B is missing) divided by an output
+    marked `people: true`, using a filing from the same fiscal year or one year either side.
+    Picks the closest year match, then the most recent count. None when nothing qualifies.
+    """
+    best = None
+    for o in org.get("outputs", []):
+        if not o.get("people") or not o.get("value"):
+            continue
+        for f in fs:
+            gap = abs(f["fiscal_year"] - o["year"])
+            num = f.get("exp_program")
+            numerator = "exp_program"
+            if num is None:
+                num, numerator = f.get("expenses"), "expenses"
+            if gap > 1 or num is None:
+                continue
+            key = (gap, -o["year"], -f["fiscal_year"])
+            if best is None or key < best[0]:
+                best = (key, o, f, num, numerator)
+    if best is None:
+        return None
+    _, o, f, num, numerator = best
+    value = round(num / o["value"])
+    bucket = next(lab for hi, lab in PER_PERSON_BUCKETS if hi is None or value < hi)
+    return {
+        "value": value, "bucket": bucket, "intensity": o["intensity"], "metric": o["metric"],
+        "people": o["value"], "output_year": o["year"], "fiscal_year": f["fiscal_year"],
+        "year_gap": f["fiscal_year"] - o["year"], "numerator": numerator, "numerator_value": num,
+        "source_ids": sorted(set(o.get("source_ids", []) + f.get("source_ids", []))),
+    }
 
 
 def money(n):
@@ -341,6 +386,13 @@ def check(ledger, against="HEAD", allow_extra=False, today=None):
             ow = "%s output %s" % (w, x.get("metric"))
             if x.get("kind") not in OUTPUT_KINDS: E("%s: bad kind" % ow)
             if x.get("basis") not in BASES: E("%s: bad basis" % ow)
+            if x.get("people"):
+                if x.get("kind") != "output": E("%s: people count must be kind output" % ow)
+                if x.get("intensity") not in INTENSITIES: E("%s: people count needs intensity %s" % (ow, "/".join(INTENSITIES)))
+                if not x.get("intensity_note"): E("%s: people count needs intensity_note" % ow)
+                if not isinstance(x.get("value"), int) or x["value"] <= 0: E("%s: people count must be a positive whole number" % ow)
+            elif "intensity" in x:
+                E("%s: intensity set but people is not true" % ow)
             refs(ow, x.get("source_ids"))
         imp = o.get("impact", {})
         if imp.get("tier") not in TIERS:
@@ -596,10 +648,16 @@ def import_research(led, items, accessed):
             sid = _src(led, "src-%s-out-%d-%d" % (oid, x["year"], n), title=x.get("source_title") or "Report",
                        publisher=g["name"] + " (self-published)", url=x["source_url"],
                        locator=x.get("locator") or "report", accessed=accessed)
-            org["outputs"].append({"year": x["year"], "metric": x["metric"], "value": x["value"],
-                                   "kind": x.get("kind") if x.get("kind") in OUTPUT_KINDS else "output",
-                                   "basis": x.get("basis") if x.get("basis") in BASES else "self-reported",
-                                   "source_ids": [sid]})
+            rec = {"year": x["year"], "metric": x["metric"], "value": x["value"],
+                   "kind": x.get("kind") if x.get("kind") in OUTPUT_KINDS else "output",
+                   "basis": x.get("basis") if x.get("basis") in BASES else "self-reported",
+                   "source_ids": [sid]}
+            if x.get("people") and x.get("intensity") in INTENSITIES and x.get("intensity_note"):
+                rec.update(people=True, intensity=x["intensity"], intensity_note=x["intensity_note"])
+            elif x.get("people"):
+                report.append("%s: output %s %s marked people but missing intensity/intensity_note; "
+                              "stored as a plain output" % (oid, x["year"], x["metric"]))
+            org["outputs"].append(rec)
             if org["evidence"] == "none":
                 org["evidence"] = "self-reported"
             report.append("%s: added output %s %s = %s (review impact tier)" % (oid, x["year"], x["metric"], x["value"]))
@@ -646,16 +704,19 @@ def cmd_import(a):
 def cmd_stats(a):
     led = ledger_from_html(read_html())
     from collections import Counter
-    c, t, fl, k = Counter(), Counter(), Counter(), Counter()
+    c, t, fl, k, pi = Counter(), Counter(), Counter(), Counter(), Counter()
     for o in led["orgs"]:
         k[o["kind"] + "/" + o["status"]] += 1
         for x in o["cause_areas"]:
             c[x] += 1
         t[o["impact"]["tier"]] += 1
+        pp = (o.get("derived") or {}).get("per_person")
+        pi[pp["intensity"] if pp else "none"] += 1
         for x in o["flags"]:
             if not x.get("cleared"):
                 fl[x["type"]] += 1
-    for name, cnt in (("kind/status", k), ("cause area", c), ("impact tier", t), ("active flags", fl)):
+    for name, cnt in (("kind/status", k), ("cause area", c), ("impact tier", t),
+                      ("cost per person (by intensity)", pi), ("active flags", fl)):
         print(name + ":")
         for key, v in sorted(cnt.items()):
             print("  %-22s %d" % (key, v))

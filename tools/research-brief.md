@@ -42,6 +42,12 @@ and say so in `notes`; do not route around blocks.
    If you can't open the full filing, leave those fields null. Do not guess.
 4. **Output count.** If Part III gave nothing, check the org's latest annual/impact report for ONE headline count
    (people served, nights of shelter, households housed, etc.) with its year. Label basis "self-reported".
+   Prefer a count of people served across the whole org. When the count is of people (not visits, meals, nights,
+   cases, attendance, or one program only), set `"people": true` and add `intensity`: `contact` (one-off, like an
+   outreach stop or hotline call), `episodic` (repeated but time-limited, like shelter stays or a course of therapy)
+   or `ongoing` (long-term treatment, residential care or housing), plus a one-line `intensity_note` saying what
+   service most counted people get, based on the org's own description. If unsure whether it counts unique people,
+   leave `people` off and say so in `notes`.
 5. **News check.** One WebSearch: `"<org name>" Chicago lawsuit OR investigation OR audit OR closure OR controversy`.
    Only credible outlets (Chicago Tribune, Sun-Times, Block Club Chicago, WBEZ, Crain's, Chalkbeat, Borderless,
    AP, government records). Report only real, specific items with URL and date; otherwise `controversy: []`.
@@ -76,6 +82,7 @@ Write ONE JSON file at the path given in your assignment (outside the repo): a J
      "pdf_url": "…"}
   ],
   "outputs": [{"year": 2024, "metric": "people served", "value": 0, "kind": "output", "basis": "self-reported",
+               "people": true, "intensity": "contact | episodic | ongoing", "intensity_note": "…",
                "source_url": "…", "source_title": "…", "locator": "Form 990 FY2024 Part III / 2024 annual report p.3"}],
   "controversy": [{"summary": "neutral sentence", "date": "YYYY-MM-DD or YYYY-MM", "url": "…", "publisher": "…", "title": "…"}],
   "evaluators": {"charity_navigator_score": null, "candid_seal": null, "source_url": null},

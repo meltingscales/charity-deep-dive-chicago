@@ -83,6 +83,7 @@ button.v:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 .chip { display: inline-block; font-size: .72rem; border-radius: 999px; padding: 1px 8px; margin: 1px 3px 1px 0; background: var(--amber-bg); color: var(--amber-fg); white-space: nowrap; }
 .chip.red { background: var(--red-bg); color: var(--red-fg); }
 .chip.gray { background: var(--c-bg); color: var(--c-fg); }
+.int { display: inline-block; font-size: .7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-right: 5px; white-space: nowrap; }
 tr.detail td { text-align: left; white-space: normal; background: var(--bg); padding: 14px 16px 18px; }
 .detail-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; width: var(--wrapw, calc(100vw - 64px)); position: sticky; left: 16px; }
 .detail-inner ul { margin: 4px 0; padding-left: 18px; }
@@ -132,6 +133,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
         <span class="badge tB">B</span> is a cost per output: the charity's spending divided by a count it reports, like people served. It tells you what a unit of service costs, not how much anyone's life improved.
         <span class="badge tC">C</span> means there isn't a usable output count yet; the expanded row says what would fix that.
         Sorting by the impact column keeps tiers together.</p>
+      <p><strong>Cost per person served</strong> is program spending divided by the number of people a charity says it served. It's shown as a range, and grouped by how much service each person gets: a <span class="int">contact</span> is a one-off visit like an outreach stop or a hotline call, <span class="int">episodic</span> is repeated but time-limited help like shelter stays or a course of therapy, and <span class="int">ongoing</span> is long-term treatment or housing. Compare only within a group. A higher figure inside a group can mean deeper care rather than waste, and every count is defined by the charity itself.</p>
       <p><strong>Overhead ratios mislead.</strong> A low admin or fundraising share says little about how much good a dollar does. Paying for good staff, data and management often makes programs work better. The ratios are shown because donors expect them; nothing here is ranked by overhead alone.</p>
       <p><strong>Marginal gift share</strong> is a $<span id="mgAmt">1,000</span> gift divided by the charity's annual budget. At a small org your gift may be 0.1% or more of the whole year; at a $100M org it rounds to zero. Pair it with <strong>months of reserves</strong>: under 3 months is fragile, while over 24 months means a new gift mostly adds to savings in the short run.</p>
       <p>Click any underlined number for its source, fiscal year and form line. Click a row for details, a revenue-vs-expenses chart, outputs, flags and the donate link.</p>
@@ -176,8 +178,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
  "meta": {
   "version": 1,
   "created": "2026-12-06",
-  "last_run": "2026-12-07",
-  "run_count": 3,
+  "last_run": "2026-12-08",
+  "run_count": 4,
   "marginal_gift": 1000
  },
  "orgs": [
@@ -313,7 +315,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
      "basis": "self-reported",
      "source_ids": [
       "src-sista-afya-out-0"
-     ]
+     ],
+     "people": true,
+     "intensity": "episodic",
+     "intensity_note": "Free and low-cost therapy, peer support groups and wellness programming; repeat sessions, not housing."
     }
    ],
    "impact": {
@@ -373,7 +378,23 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 79261,
     "exec_pay_share": 0.0941,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": {
+     "value": 1167,
+     "bucket": "$1k–2.5k",
+     "intensity": "episodic",
+     "metric": "women served",
+     "people": 650,
+     "output_year": 2024,
+     "fiscal_year": 2024,
+     "year_gap": 0,
+     "numerator": "expenses",
+     "numerator_value": 758534,
+     "source_ids": [
+      "src-sista-afya-fy2024",
+      "src-sista-afya-out-0"
+     ]
+    }
    }
   },
   {
@@ -584,7 +605,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 74600,
     "exec_pay_share": 0.5245,
     "exec_pay_trend": 0.0651,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -774,7 +796,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 285761,
     "exec_pay_share": 0.0274,
     "exec_pay_trend": 0.0926,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -973,7 +996,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 102725,
     "exec_pay_share": 0.0344,
     "exec_pay_trend": 0.0327,
-    "deficit_years": 1
+    "deficit_years": 1,
+    "per_person": null
    }
   },
   {
@@ -1111,7 +1135,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
      "basis": "self-reported",
      "source_ids": [
       "src-thresholds-out-0"
-     ]
+     ],
+     "people": true,
+     "intensity": "ongoing",
+     "intensity_note": "Clients with serious mental illness in ongoing treatment, case management and supportive housing."
     }
    ],
    "impact": {
@@ -1172,7 +1199,24 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 563071,
     "exec_pay_share": 0.0044,
     "exec_pay_trend": 0.2212,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": {
+     "value": 12236,
+     "bucket": "$10k–25k",
+     "intensity": "ongoing",
+     "metric": "clients served",
+     "people": 9597,
+     "output_year": 2024,
+     "fiscal_year": 2024,
+     "year_gap": 0,
+     "numerator": "expenses",
+     "numerator_value": 117430079,
+     "source_ids": [
+      "src-thresholds-fy2024",
+      "src-thresholds-fy2024-people",
+      "src-thresholds-out-0"
+     ]
+    }
    }
   },
   {
@@ -1310,7 +1354,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
      "basis": "self-reported",
      "source_ids": [
       "src-trilogy-out-0"
-     ]
+     ],
+     "people": true,
+     "intensity": "ongoing",
+     "intensity_note": "Outpatient, residential and supportive-housing clients; ongoing behavioral health care."
     }
    ],
    "impact": {
@@ -1373,7 +1420,24 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 277491,
     "exec_pay_share": 0.0045,
     "exec_pay_trend": 0.1154,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": {
+     "value": 16027,
+     "bucket": "$10k–25k",
+     "intensity": "ongoing",
+     "metric": "clients served",
+     "people": 3221,
+     "output_year": 2024,
+     "fiscal_year": 2024,
+     "year_gap": 0,
+     "numerator": "expenses",
+     "numerator_value": 51621869,
+     "source_ids": [
+      "src-trilogy-fy2024",
+      "src-trilogy-fy2024-people",
+      "src-trilogy-out-0"
+     ]
+    }
    }
   },
   {
@@ -1574,7 +1638,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 83449,
     "exec_pay_share": 0.0712,
     "exec_pay_trend": 0.0,
-    "deficit_years": 3
+    "deficit_years": 3,
+    "per_person": null
    }
   },
   {
@@ -1777,7 +1842,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 101767,
     "exec_pay_share": 0.0329,
     "exec_pay_trend": 0.1039,
-    "deficit_years": 2
+    "deficit_years": 2,
+    "per_person": null
    }
   },
   {
@@ -1975,7 +2041,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 162441,
     "exec_pay_share": 0.0244,
     "exec_pay_trend": -0.025,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -2154,7 +2221,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 181611,
     "exec_pay_share": 0.0267,
     "exec_pay_trend": 0.1827,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -2290,7 +2358,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
      "basis": "self-reported",
      "source_ids": [
       "src-franciscan-outreach-out-0"
-     ]
+     ],
+     "people": true,
+     "intensity": "episodic",
+     "intensity_note": "Emergency shelter stays, meals and case management; length of stay varies."
     }
    ],
    "impact": {
@@ -2359,7 +2430,24 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 162620,
     "exec_pay_share": 0.0242,
     "exec_pay_trend": 0.1158,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": {
+     "value": 1832,
+     "bucket": "$1k–2.5k",
+     "intensity": "episodic",
+     "metric": "guests supported",
+     "people": 2755,
+     "output_year": 2023,
+     "fiscal_year": 2023,
+     "year_gap": 0,
+     "numerator": "expenses",
+     "numerator_value": 5046869,
+     "source_ids": [
+      "src-franciscan-outreach-fy2023",
+      "src-franciscan-outreach-fy2023-people",
+      "src-franciscan-outreach-out-0"
+     ]
+    }
    }
   },
   {
@@ -2495,7 +2583,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
      "basis": "self-reported",
      "source_ids": [
       "src-night-ministry-out-0"
-     ]
+     ],
+     "people": true,
+     "intensity": "contact",
+     "intensity_note": "Most people counted are reached through street outreach and the mobile health bus; a smaller group is in youth shelter and housing."
     }
    ],
    "impact": {
@@ -2568,7 +2659,24 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 248062,
     "exec_pay_share": 0.0229,
     "exec_pay_trend": 0.3284,
-    "deficit_years": 1
+    "deficit_years": 1,
+    "per_person": {
+     "value": 2008,
+     "bucket": "$1k–2.5k",
+     "intensity": "contact",
+     "metric": "people served (unhoused or in poverty)",
+     "people": 5400,
+     "output_year": 2025,
+     "fiscal_year": 2025,
+     "year_gap": 0,
+     "numerator": "expenses",
+     "numerator_value": 10844388,
+     "source_ids": [
+      "src-night-ministry-fy2025",
+      "src-night-ministry-fy2025-people",
+      "src-night-ministry-out-0"
+     ]
+    }
    }
   },
   {
@@ -2758,7 +2866,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 299990,
     "exec_pay_share": 0.0181,
     "exec_pay_trend": 0.0218,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -2951,7 +3060,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 500470,
     "exec_pay_share": 0.0219,
     "exec_pay_trend": 0.1605,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -3132,7 +3242,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 167988,
     "exec_pay_share": 0.012,
     "exec_pay_trend": 0.0738,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -3337,7 +3448,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 286358,
     "exec_pay_share": 0.0148,
     "exec_pay_trend": 0.0752,
-    "deficit_years": 2
+    "deficit_years": 2,
+    "per_person": null
    }
   },
   {
@@ -3531,7 +3643,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 194809,
     "exec_pay_share": 0.0367,
     "exec_pay_trend": 0.076,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -3733,7 +3846,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 450360,
     "exec_pay_share": 0.0112,
     "exec_pay_trend": 0.0837,
-    "deficit_years": 2
+    "deficit_years": 2,
+    "per_person": null
    }
   },
   {
@@ -3950,7 +4064,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 80720,
     "exec_pay_share": 0.0406,
     "exec_pay_trend": -0.0207,
-    "deficit_years": 1
+    "deficit_years": 1,
+    "per_person": null
    }
   },
   {
@@ -4155,7 +4270,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": 120000,
     "exec_pay_share": 0.0677,
     "exec_pay_trend": 0.0,
-    "deficit_years": 2
+    "deficit_years": 2,
+    "per_person": null
    }
   },
   {
@@ -4312,7 +4428,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    },
    "benchmark_label": "Mental health (group therapy)"
   },
@@ -4410,7 +4527,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     }
    ],
    "derived": {
-    "latest_fy": null
+    "latest_fy": null,
+    "per_person": null
    },
    "benchmark_label": "Mental health (lay counseling)"
   },
@@ -4530,7 +4648,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    },
    "benchmark_note": "HLI's comparison baseline (cash transfers), not a mental-health program.",
    "benchmark_label": "Cash transfers"
@@ -4629,7 +4748,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    },
    "benchmark_note": "Different outcome measure (lives saved), shown only to illustrate scale.",
    "benchmark_label": "Malaria prevention"
@@ -4794,7 +4914,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -4991,7 +5112,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 1
+    "deficit_years": 1,
+    "per_person": null
    }
   },
   {
@@ -5165,7 +5287,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -5341,7 +5464,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -5538,7 +5662,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   },
   {
@@ -5735,7 +5860,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 3
+    "deficit_years": 3,
+    "per_person": null
    }
   },
   {
@@ -5920,7 +6046,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     "top_exec_comp": null,
     "exec_pay_share": null,
     "exec_pay_trend": null,
-    "deficit_years": 0
+    "deficit_years": 0,
+    "per_person": null
    }
   }
  ],
@@ -8456,6 +8583,22 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
  ],
  "changelog": [
   {
+   "date": "2026-12-08",
+   "summary": "Extra run for a spec change: added a cost-per-person-served column, grouped by how much service each person gets (one-off contact, episodic, ongoing/residential) and shown in ranges rather than exact dollars.",
+   "orgs_changed": [
+    "sista-afya",
+    "thresholds",
+    "trilogy",
+    "franciscan-outreach",
+    "night-ministry"
+   ],
+   "details": [
+    "Five org-wide people counts were tagged as people counts with a service intensity: Sista Afya (episodic), Franciscan Outreach (episodic), The Night Ministry (contact), Thresholds (ongoing) and Trilogy (ongoing). The intensity is an editorial judgment from each org's own program description; the reason is in the row's tooltip.",
+    "Not tagged because they count visits, cases or a single program rather than people served org-wide: NAMI Chicago support-group attendance, Chicago Survivors notification responses, the CCH Law Project's closed cases, and Cara Collective's job placements.",
+    "The column allows a count and filing up to one fiscal year apart and marks those cells. No figures changed; all five values match their Tier B cost per output."
+   ]
+  },
+  {
    "date": "2026-12-07",
    "summary": "Added a sexual-exploitation cause area with Children of the Night as a national comparison, plus six Chicago orgs: The Dreamcatcher Foundation, CAASE, Covenant House Illinois, Sarah's Circle, La Casa Norte and Unity Parenting and Counseling.",
    "orgs_changed": [
@@ -8563,6 +8706,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
   var L = JSON.parse(document.getElementById("charity-data").textContent);
   var SRC = {}; L.sources.forEach(function (s) { SRC[s.id] = s; });
   var CAUSE = { "mental-health": "Mental health", "homelessness": "Homelessness", "substance-use": "Substance use", "sexual-exploitation": "Sexual exploitation" };
+  var INTENSITY = { contact: "one-off contact", episodic: "episodic", ongoing: "ongoing / residential" };
+  var INT_RANK = { contact: 0, episodic: 1, ongoing: 2 };
   var FLAGNAME = { "deficit": "deficit", "low-reserves": "low reserves", "high-reserves": "high reserves", "exec-comp-share": "exec pay share",
     "schedule-l": "Schedule L", "late-filing": "late filing", "spending-drop": "spending drop", "controversy": "controversy", "data-gap": "data gap" };
 
@@ -8671,7 +8816,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     { id: "paytrend", g: "eff", label: "Exec pay trend", sort: function (o) { return o.derived.exec_pay_trend; },
       html: function (o) { var p = prevFiling(o), f = latest(o);
         return cell(signedPct(o.derived.exec_pay_trend), { h: "Change vs previous filing", b: p ? "FY" + p.fiscal_year + " " + dollars(p.top_exec_comp) + (p.top_exec_name ? " (" + p.top_exec_name + ")" : "") + " → FY" + f.fiscal_year + " " + dollars(f.top_exec_comp) + (f.top_exec_name ? " (" + f.top_exec_name + ")" : "") : "", s: (p ? p.source_ids : []).concat(fsrc(o)) }); } },
-    { id: "impact", g: "imp", label: "Impact per dollar", left: true, sort: impactKey,
+    { id: "impact", g: "imp", label: "Impact per dollar", left: true, grouped: true, sort: impactKey,
       html: function (o) { var i = o.impact, t = '<span class="badge t' + i.tier + '" title="Tier ' + i.tier + '">' + i.tier + "</span>";
         if (i.tier === "C") return t + '<span class="na">insufficient data</span>';
         var txt;
@@ -8680,6 +8825,19 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
         else if (i.tier === "B") txt = dollars(i.value) + " " + i.unit;
         else txt = i.value + " " + i.unit;
         return t + cell(txt, { h: (i.tier === "A" ? "Evaluator estimate (" + i.evaluator + ", " + i.year + ")" : "Cost per output, FY" + i.year + " — measures cost, not impact"), b: i.note, s: i.source_ids }); } },
+    { id: "perperson", g: "imp", label: "Cost per person served", left: true, grouped: true,
+      sort: function (o) { var p = o.derived.per_person; return p ? [INT_RANK[p.intensity], p.value] : null; },
+      html: function (o) { var p = o.derived.per_person;
+        if (!p) return '<span class="na" title="No org-wide count of people served">n/a</span>';
+        var out = o.outputs.filter(function (x) { return x.people && x.year === p.output_year && x.metric === p.metric; })[0];
+        var b = dollars(p.value) + " = " + (p.numerator === "exp_program" ? "program expenses" : "total expenses (Part IX col B not available)") + " FY" + p.fiscal_year + " " + dollars(p.numerator_value) +
+          " ÷ " + p.people.toLocaleString("en-US") + " " + p.metric + " (" + p.output_year + ", " + (out ? out.basis : "") + ")." +
+          (p.year_gap ? " The count and the filing are one year apart." : "") +
+          " Intensity: " + INTENSITY[p.intensity] + (out && out.intensity_note ? " — " + out.intensity_note : "") +
+          " Shown as a range because the count is defined by the charity. Measures cost, not impact.";
+        return '<span class="int" title="' + esc(INTENSITY[p.intensity]) + '">' + esc(p.intensity) + "</span>" +
+          cell(p.bucket, { h: "Cost per person served, " + INTENSITY[p.intensity], b: b, s: p.source_ids }) +
+          (p.year_gap ? ' <span class="muted small" title="Count and filing are one fiscal year apart">±1 yr</span>' : ""); } },
     { id: "evidence", g: "imp", label: "Evidence", left: true, sort: function (o) { return o.evidence; },
       html: function (o) { return '<span class="ui small">' + esc(o.evidence) + "</span>"; } },
     { id: "cn", g: "ev", label: "Charity Navigator", left: true, sort: function (o) { return o.evaluators.charity_navigator_score; },
@@ -8748,10 +8906,11 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
       if (!rows.length) return;
       rows.sort(function (a, b) {
         var ka = sortCol === "name" ? a.name : colById(sortCol).sort(a), kb = sortCol === "name" ? b.name : colById(sortCol).sort(b);
-        var c;
-        if (sortCol === "impact") c = cmp(ka, kb) * 1; // tier order always first
-        else { if (ka == null && kb == null) c = 0; else if (ka == null) c = 1; else if (kb == null) c = -1; else c = cmp(ka, kb) * sortDir; }
-        if (sortCol === "impact" && sortDir < 0) { c = cmp(ka[0], kb[0]) || -cmp(ka.slice(1), kb.slice(1)); }
+        var c, col = sortCol === "name" ? null : colById(sortCol);
+        if (ka == null || kb == null) c = ka == null && kb == null ? 0 : ka == null ? 1 : -1;
+        // grouped columns (impact tier, service intensity) keep group order in both directions
+        else if (col && col.grouped) c = cmp(ka[0], kb[0]) || cmp(ka.slice(1), kb.slice(1)) * sortDir;
+        else c = cmp(ka, kb) * sortDir;
         return c || a.name.localeCompare(b.name);
       });
       shown += rows.length;
@@ -8808,8 +8967,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
       " · IRS status: " + (o.irs_subsection ? esc(o.irs_subsection) + (o.irs_subsection === "501(c)(3)" ? " (gifts generally tax-deductible)" : "") : "no US tax-exempt record") + "</p>";
     h += "</div><div>";
     h += "<h3>Impact</h3><p class=\"small\"><span class=\"badge t" + o.impact.tier + '">' + o.impact.tier + "</span>" + esc(o.impact.measure) + ". " + esc(o.impact.note) + " " + srcLinks(o.impact.source_ids) + "</p>";
+    var pp = o.derived.per_person;
+    if (pp) h += '<p class="small">Cost per person served: <strong>' + esc(pp.bucket) + "</strong> (" + esc(dollars(pp.value)) + ", " + esc(INTENSITY[pp.intensity]) + "; FY" + pp.fiscal_year + " spending ÷ " + pp.output_year + " count). " + srcLinks(pp.source_ids) + "</p>";
     h += "<h3>Outputs and figures</h3>";
-    h += o.outputs.length ? "<ul class=\"small\">" + o.outputs.map(function (x) { return "<li>" + esc(x.year) + ": " + esc(typeof x.value === "number" ? x.value.toLocaleString("en-US") : x.value) + " " + esc(x.metric) + ' <span class="muted">(' + esc(x.kind) + ", " + esc(x.basis) + ")</span> " + srcLinks(x.source_ids) + "</li>"; }).join("") + "</ul>" : '<p class="small muted">No dated, sourced output count yet.</p>';
+    h += o.outputs.length ? "<ul class=\"small\">" + o.outputs.map(function (x) { return "<li>" + esc(x.year) + ": " + esc(typeof x.value === "number" ? x.value.toLocaleString("en-US") : x.value) + " " + esc(x.metric) + ' <span class="muted">(' + esc(x.kind) + ", " + esc(x.basis) + (x.people ? "; people count, " + esc(INTENSITY[x.intensity]) : "") + ")</span> " + srcLinks(x.source_ids) + "</li>"; }).join("") + "</ul>" : '<p class="small muted">No dated, sourced output count yet.</p>';
     h += "<h3>Flags</h3>";
     h += o.flags.length ? '<ul class="small">' + o.flags.map(function (x) { return "<li" + (x.cleared ? ' class="muted"' : "") + '><span class="chip' + (isRedFlag(o, x) && !x.cleared ? " red" : x.type === "data-gap" || x.cleared ? " gray" : "") + '">' + esc(FLAGNAME[x.type]) + "</span>" + esc(x.summary) + ' <span class="muted">(since ' + esc(x.first_seen) + (x.cleared ? ", cleared " + esc(x.cleared) : "") + ")</span> " + srcLinks(x.source_ids) + "</li>"; }).join("") + "</ul>" : '<p class="small muted">None.</p>';
     if (o.context && o.context.length) h += "<h3>Context</h3><ul class=\"small\">" + o.context.map(function (c) { return "<li>" + esc(c.summary) + ' <span class="muted">(' + esc(c.date) + ")</span> " + srcLinks(c.source_ids) + "</li>"; }).join("") + "</ul>";
@@ -8823,7 +8984,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
   $("tbl").addEventListener("click", function (e) {
     if (e.target.closest("button.v") || e.target.closest("a")) return;
     var th = e.target.closest("th[data-col]");
-    if (th) { var c = th.getAttribute("data-col"); if (sortCol === c) sortDir = -sortDir; else { sortCol = c; sortDir = (c === "name" || c === "impact") ? 1 : -1; } renderTable(); return; }
+    if (th) { var c = th.getAttribute("data-col"); if (sortCol === c) sortDir = -sortDir; else { sortCol = c; sortDir = (c === "name" || colById(c).grouped) ? 1 : -1; } renderTable(); return; }
     var tr = e.target.closest("tr.row"); if (tr) { var id = tr.getAttribute("data-id"); open[id] = !open[id]; renderTable(); }
   });
   $("tbl").addEventListener("keydown", function (e) {
@@ -8864,6 +9025,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
     [["Program / admin / fundraising ratio", "Part IX line 25 columns B, C, D ÷ column A"], ["Cost to raise $1", "fundraising expense ÷ contributions"],
      ["Top exec pay", "highest total compensation listed in Part VII (reportable + related-org + other)"], ["Exec pay share", "top exec pay ÷ total expenses"], ["Exec pay trend", "change versus the previous filing (may compare different people after a leadership change)"]].map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
     "<h3>Impact per dollar</h3><p><span class=\"badge tA\">A</span> copies an evaluator's published figure and year. <span class=\"badge tB\">B</span> divides program expenses (Part IX col B, or total expenses when that's unavailable, as noted) by a sourced output count for the same fiscal year; it's a cost, not an outcome. <span class=\"badge tC\">C</span> means no usable count. A Tier B figure from a Chicago org and a Tier A figure from a benchmark measure different things: one is what a unit of service costs here, the other an estimate of wellbeing gained or lives saved abroad. The gap is still informative about scale, but don't read it as a ranking.</p>" +
+    "<h3>Cost per person served</h3><p>Program expenses (Part IX col B, or total expenses when that's unavailable) ÷ an org-wide count of people served, using a filing from the same fiscal year or one year either side (marked ±1 yr). Only counts of people qualify; visits, meals, cases and attendance don't. Each count is tagged with how much service a person gets: <em>contact</em> (one-off, like an outreach stop or hotline call), <em>episodic</em> (repeated but time-limited, like shelter stays or a course of therapy) or <em>ongoing</em> (long-term treatment or housing). The tag is an editorial judgment from the charity's own description of its programs. Sorting keeps intensity groups together, and cells show a range (under $100, then $100–250, $250–500, $500–1k and so on up to $25k+) with the exact figure in the tooltip. Each charity defines \"served\" its own way, and a higher figure within a group can mean deeper care. This is a cost, not an outcome.</p>" +
     "<h3>Automatic flags</h3><p>deficit (expenses > revenue in the latest year; red if two or more years in a row) · low reserves (< 3 months) · high reserves (> 24 months) · exec pay share (> 25% of expenses) · spending drop (non-salary spending down > 40% while revenue rose) · Schedule L (disclosure filed; neutral) · late filing (latest filing more than 2 fiscal years old) · data gap (no Part IX breakdown or no output count). Controversy flags are added by hand only, with a credible news source or government record.</p>" +
     "<h3>Data sources</h3><p>IRS Form 990 e-file data via ProPublica Nonprofit Explorer; charities' own annual reports (self-reported); Happier Lives Institute, GiveWell, Giving What We Can and Charity Navigator pages.</p>" +
     "<h3>Limits</h3><ul><li>990s lag the work by one to two years, so the latest numbers may describe a year that ended 12–18 months ago.</li><li>Output counts are self-reported and defined differently by each charity.</li><li>Part IX functional-expense columns and Part VIII government-grant lines weren't reachable for this run, so program ratios and government share are n/a for now.</li><li>A charity's mission fit, quality of care and local relationships aren't captured in any column here.</li></ul>";
